@@ -24,25 +24,46 @@
       text-transform: uppercase;
       transform-origin: 50% 50%;
     }
-    #v-q {
+    #v-scale {
       position: absolute;
       left: 0;
-      right: 0;
-      top: 400px;
-      text-align: center;
+      top: 0;
     }
-    #v-a,
-    #v-b {
+    #v-scale .ink {
+      stroke: var(--paper);
+      fill: none;
+      stroke-width: 6;
+      stroke-linecap: round;
+    }
+    #v-scale .thin {
+      stroke: var(--dim);
+      fill: none;
+      stroke-width: 3;
+    }
+    #v-scale .solid {
+      fill: var(--paper);
+    }
+    .v-lab {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 700px;
+      text-align: center;
       font-family: var(--font-display);
-      font-size: 190px;
-      line-height: 0.95;
+      font-size: 108px;
+      line-height: 1;
       text-transform: uppercase;
+      white-space: nowrap;
     }
     #v-b {
       color: var(--red);
     }
     #v-or {
-      margin: 10px 0;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 345px;
+      text-align: center;
       font-family: var(--font-mono);
       font-size: 34px;
       letter-spacing: 0.4em;
@@ -52,25 +73,86 @@
   <div id="root" data-composition-id="verdict" data-width="1920" data-height="1080">
     <div id="v-flood" data-layout-ignore></div>
     <div id="v-proven" data-var-text="proven">Never proven.</div>
-    <div id="v-q" data-layout-allow-overlap>
-      <div id="v-a" data-var-text="qa">Statesman</div>
-      <div id="v-or">— OR —</div>
-      <div id="v-b" data-var-text="qb">Security risk?</div>
-    </div>
+
+    <svg id="v-scale" width="1920" height="1080" viewBox="0 0 1920 1080" data-layout-ignore>
+      <g id="v-stand">
+        <line class="ink" x1="960" y1="440" x2="960" y2="900" />
+        <path class="ink" d="M840 905 L1080 905" />
+        <path class="thin" d="M880 930 L1040 930" />
+      </g>
+      <g id="v-beam-g">
+        <line id="v-beam" class="ink" x1="460" y1="440" x2="1460" y2="440" />
+      </g>
+      <circle id="v-pivot" class="solid" cx="960" cy="440" r="14" />
+      <g id="v-panL">
+        <line class="thin" x1="0" y1="0" x2="-110" y2="150" />
+        <line class="thin" x1="0" y1="0" x2="110" y2="150" />
+        <path class="ink" d="M-130 150 Q0 205 130 150" />
+      </g>
+      <g id="v-panR">
+        <line class="thin" x1="0" y1="0" x2="-110" y2="150" />
+        <line class="thin" x1="0" y1="0" x2="110" y2="150" />
+        <path class="ink" d="M-130 150 Q0 205 130 150" />
+      </g>
+    </svg>
+
+    <div id="v-or">OR</div>
+    <div id="v-a" class="v-lab" data-var-text="qa">Statesman</div>
+    <div id="v-b" class="v-lab" data-var-text="qb">Security risk?</div>
   </div>
   <script>
-    const tl = gsap.timeline({ paused: true });
-    // "आरोप कभी साबित नहीं हुआ" (0.15)
-    tl.fromTo("#v-proven", { opacity: 0, scale: 1.35, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.13);
-    // moves up out of the way as the question begins
-    tl.to("#v-proven", { y: -250, scale: 0.42, duration: 0.5, ease: "power3.inOut" }, 1.55);
-    // "राजनेता" (1.89)
-    tl.fromTo("#v-a", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 1.89);
-    // "या" (2.89)
-    tl.fromTo("#v-or", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 2.85);
-    // "ख़तरा" (2.99): the payoff, ground floods red
-    tl.fromTo("#v-b", { opacity: 0, scale: 1.25, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 2.97);
-    tl.fromTo("#v-flood", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.inOut" }, 2.97);
-    window.__timelines["verdict"] = tl;
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const D2R = Math.PI / 180;
+      const PX = 960, PY = 440, ARM = 500;
+      const beam = document.getElementById("v-beam-g");
+      const panL = document.getElementById("v-panL");
+      const panR = document.getElementById("v-panR");
+      const labA = document.getElementById("v-a");
+      const labB = document.getElementById("v-b");
+      const clamp01 = (x) => Math.max(0, Math.min(1, x));
+      const out3 = (x) => 1 - Math.pow(1 - x, 3);
+
+      // beam angle in degrees (positive = right side down)
+      function angle(t) {
+        if (t < 1.89) return 0;
+        if (t < 2.97) return -7 * out3(clamp01((t - 1.89) / 0.45));
+        if (t < 3.5) return -7 + 14 * out3(clamp01((t - 2.97) / 0.4));
+        const u = t - 3.5; // damped settle to level: the question stays open
+        return 7 * Math.cos(2 * Math.PI * u / 1.0) * Math.exp(-2.4 * u);
+      }
+
+      function draw(t) {
+        const a = angle(t) * D2R;
+        beam.setAttribute("transform", `rotate(${(a / D2R).toFixed(3)} ${PX} ${PY})`);
+        const lx = PX - ARM * Math.cos(a), ly = PY - ARM * Math.sin(a);
+        const rx = PX + ARM * Math.cos(a), ry = PY + ARM * Math.sin(a);
+        panL.setAttribute("transform", `translate(${lx.toFixed(1)} ${ly.toFixed(1)})`);
+        panR.setAttribute("transform", `translate(${rx.toFixed(1)} ${ry.toFixed(1)})`);
+        // labels sit just under each pan and ride with it
+        labA.style.transform = `translate(${(lx - 350).toFixed(1)}px, ${(ly + 205).toFixed(1)}px)`;
+        labB.style.transform = `translate(${(rx - 350).toFixed(1)}px, ${(ry + 205).toFixed(1)}px)`;
+      }
+
+      // "आरोप कभी साबित नहीं हुआ" (0.15)
+      tl.fromTo("#v-proven", { opacity: 0, scale: 1.35, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.13);
+      // moves up out of the way as the scale is drawn
+      tl.to("#v-proven", { y: -250, scale: 0.42, duration: 0.5, ease: "power3.inOut" }, 1.4);
+      tl.fromTo("#v-stand", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 1.5);
+      tl.fromTo(["#v-beam-g", "#v-pivot"], { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 1.6);
+      tl.fromTo(["#v-panL", "#v-panR"], { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 1.7);
+      // "राजनेता" (1.89)
+      tl.fromTo("#v-a", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 1.89);
+      // "या" (2.89)
+      tl.fromTo("#v-or", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 2.85);
+      // "ख़तरा" (2.99): the payoff, ground floods red
+      tl.fromTo("#v-b", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 2.97);
+      tl.fromTo("#v-flood", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.inOut" }, 2.97);
+
+      const proxy = { t: 0 };
+      tl.fromTo(proxy, { t: 0 }, { t: 5.1, duration: 5.1, ease: "none", onUpdate: () => draw(proxy.t) }, 0);
+      draw(0);
+      window.__timelines["verdict"] = tl;
+    })();
   </script>
 </template>

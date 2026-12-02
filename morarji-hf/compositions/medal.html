@@ -6,20 +6,12 @@
       overflow: hidden;
       color: var(--paper);
     }
-    #m-glow {
+    #m-gl {
       position: absolute;
-      left: 1040px;
-      top: 140px;
-      width: 800px;
-      height: 800px;
-      background: radial-gradient(circle, rgba(201, 162, 74, 0.22) 0%, rgba(201, 162, 74, 0) 65%);
-    }
-    #m-emblem {
-      position: absolute;
-      left: 1190px;
-      top: 290px;
-      width: 500px;
-      height: 500px;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
     }
     #m-text {
       position: absolute;
@@ -59,23 +51,7 @@
     }
   </style>
   <div id="root" data-composition-id="medal" data-width="1920" data-height="1080">
-    <div id="m-glow" data-layout-ignore></div>
-    <svg id="m-emblem" viewBox="-100 -100 200 200" aria-hidden="true">
-      <g id="m-rays" fill="#c9a24a">
-        <polygon points="0,-96 12,-30 -12,-30" />
-        <polygon points="0,-96 12,-30 -12,-30" transform="rotate(45)" />
-        <polygon points="0,-96 12,-30 -12,-30" transform="rotate(90)" />
-        <polygon points="0,-96 12,-30 -12,-30" transform="rotate(135)" />
-        <polygon points="0,-96 12,-30 -12,-30" transform="rotate(180)" />
-        <polygon points="0,-96 12,-30 -12,-30" transform="rotate(225)" />
-        <polygon points="0,-96 12,-30 -12,-30" transform="rotate(270)" />
-        <polygon points="0,-96 12,-30 -12,-30" transform="rotate(315)" />
-      </g>
-      <circle r="44" fill="#0a0a0b" stroke="#c9a24a" stroke-width="5" />
-      <circle r="34" fill="none" stroke="#c9a24a" stroke-width="1.5" />
-      <path d="M8,-18 A20,20 0 1,0 8,18 A15,15 0 1,1 8,-18 Z" fill="#c9a24a" />
-      <polygon points="14,-6 17,-1 22,-1 18,2 20,7 14,4 9,7 11,2 7,-1 12,-1" fill="#c9a24a" />
-    </svg>
+    <canvas id="m-gl" width="1920" height="1080" data-layout-ignore></canvas>
     <div id="m-text">
       <div id="m-year">1990</div>
       <div id="m-name" data-var-text="award"><span>Nishan-e-</span><span>Pakistan</span></div>
@@ -84,17 +60,126 @@
     </div>
   </div>
   <script>
-    const tl = gsap.timeline({ paused: true });
-    // arrives from the whip: lands blurred, sharpens
-    tl.fromTo("#m-year", { opacity: 0, x: 160, filter: "blur(14px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 0.15);
-    tl.fromTo("#m-glow", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power2.out" }, 0.6);
-    tl.fromTo("#m-emblem", { opacity: 0, scale: 0.7, rotation: -25 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.9, ease: "expo.out" }, 0.9);
-    // "निशान-ए-पाकिस्तान" (1.92)
-    tl.fromTo("#m-name span", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out", stagger: 0.32 }, 1.92);
-    tl.fromTo("#m-sub", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 1.0);
-    tl.fromTo("#m-only", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 1.15);
-    // exit
-    tl.to(["#m-text", "#m-emblem", "#m-glow"], { opacity: 0, filter: "blur(10px)", duration: 0.16, ease: "power3.in" }, 3.22);
-    window.__timelines["medal"] = tl;
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const DUR = 3.4;
+      const T = window.THREE;
+      const canvas = document.getElementById("m-gl");
+      const W = 1920, H = 1080;
+      const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(W, H, false);
+      renderer.setClearColor(0x000000, 0);
+      const scene = new T.Scene();
+      const camera = new T.PerspectiveCamera(30, W / H, 0.1, 50);
+      camera.position.set(0, 0, 6.4);
+      camera.setViewOffset(W, H, -480, 0, W, H); // medal sits right of centre
+
+      const gold = new T.MeshPhongMaterial({ color: 0xc9a24a, specular: 0xfff0c0, shininess: 70, emissive: 0x1a1206 });
+      const goldDark = new T.MeshPhongMaterial({ color: 0x8a6a28, specular: 0xffe0a0, shininess: 50 });
+      const enamel = new T.MeshPhongMaterial({ color: 0x0f3b26, specular: 0x88ccaa, shininess: 90 });
+
+      const medal = new T.Group();
+      scene.add(medal);
+
+      // eight-point star, extruded and bevelled
+      const star = new T.Shape();
+      const R1 = 1.25, R2 = 0.5;
+      for (let i = 0; i < 16; i++) {
+        const r = i % 2 === 0 ? R1 : R2;
+        const a = (i / 16) * Math.PI * 2 + Math.PI / 2;
+        const x = Math.cos(a) * r, y = Math.sin(a) * r;
+        i === 0 ? star.moveTo(x, y) : star.lineTo(x, y);
+      }
+      star.closePath();
+      const starGeo = new T.ExtrudeGeometry(star, { depth: 0.1, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.05, bevelSegments: 3 });
+      starGeo.center();
+      medal.add(new T.Mesh(starGeo, gold));
+      // a second, smaller star turned 22.5° behind it
+      const back = new T.Mesh(starGeo, goldDark);
+      back.scale.set(0.82, 0.82, 1);
+      back.rotation.z = Math.PI / 8;
+      back.position.z = -0.06;
+      medal.add(back);
+
+      // centre disc: green enamel with a gold rim
+      const disc = new T.Mesh(new T.CylinderGeometry(0.56, 0.56, 0.16, 64), enamel);
+      disc.rotation.x = Math.PI / 2;
+      disc.position.z = 0.08;
+      medal.add(disc);
+      const rimRing = new T.Mesh(new T.TorusGeometry(0.58, 0.05, 16, 72), gold);
+      rimRing.position.z = 0.17;
+      medal.add(rimRing);
+
+      // crescent and star in relief
+      const cres = new T.Shape();
+      cres.absarc(0, 0, 0.34, Math.PI * 0.28, Math.PI * 1.72, false);
+      cres.absarc(0.11, 0, 0.27, Math.PI * 1.62, Math.PI * 0.38, true);
+      const cresMesh = new T.Mesh(new T.ExtrudeGeometry(cres, { depth: 0.04, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.012, bevelSegments: 2 }), gold);
+      cresMesh.position.set(-0.04, 0, 0.16);
+      medal.add(cresMesh);
+      const s5 = new T.Shape();
+      for (let i = 0; i < 10; i++) {
+        const r = i % 2 === 0 ? 0.11 : 0.045;
+        const a = (i / 10) * Math.PI * 2 + Math.PI / 2;
+        i === 0 ? s5.moveTo(Math.cos(a) * r, Math.sin(a) * r) : s5.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      }
+      const s5Mesh = new T.Mesh(new T.ExtrudeGeometry(s5, { depth: 0.04, bevelEnabled: false }), gold);
+      s5Mesh.position.set(0.2, 0.06, 0.16);
+      s5Mesh.rotation.z = -0.3;
+      medal.add(s5Mesh);
+
+      // light: warm key that sweeps, cool rim, soft fill
+      const key = new T.DirectionalLight(0xfff1d6, 1.25);
+      scene.add(key);
+      const rimL = new T.DirectionalLight(0x9fc4ff, 0.6);
+      rimL.position.set(-3, 2, -2);
+      scene.add(rimL);
+      scene.add(new T.AmbientLight(0x403528, 0.9));
+
+      // soft gold glow behind
+      const glowTex = (() => {
+        const c = document.createElement("canvas"); c.width = c.height = 256;
+        const g = c.getContext("2d");
+        const grd = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+        grd.addColorStop(0, "rgba(201,162,74,0.45)"); grd.addColorStop(1, "rgba(201,162,74,0)");
+        g.fillStyle = grd; g.fillRect(0, 0, 256, 256);
+        return new T.CanvasTexture(c);
+      })();
+      const glow = new T.Mesh(new T.PlaneGeometry(6, 6), new T.MeshBasicMaterial({ map: glowTex, transparent: true, depthWrite: false }));
+      glow.position.z = -1;
+      scene.add(glow);
+
+      const clamp01 = (x) => Math.max(0, Math.min(1, x));
+      const expoOut = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+
+      function render(t) {
+        // spins in from edge-on, lands, then turns slowly so the light moves across it
+        const inP = expoOut(clamp01((t - 0.6) / 1.1));
+        medal.rotation.y = (-1.45 + 1.7 * inP) - 0.12 * Math.max(0, t - 1.7);
+        medal.rotation.x = 0.12 * (1 - inP) + 0.06;
+        const sc = 0.6 + 0.4 * inP;
+        medal.scale.setScalar(sc);
+        key.position.set(-2 + 3.2 * clamp01(t / DUR), 2.2, 4);
+        glow.material.opacity = clamp01((t - 0.7) / 1.0);
+        const vis = clamp01((t - 0.6) / 0.15);
+        const out = clamp01((t - 3.22) / 0.16);
+        canvas.style.opacity = String(vis * (1 - out));
+        renderer.render(scene, camera);
+      }
+
+      tl.eventCallback("onUpdate", () => render(tl.time()));
+      tl.to({}, { duration: DUR }, 0);
+      // arrives from the whip: lands blurred, sharpens
+      tl.fromTo("#m-year", { opacity: 0, x: 160, filter: "blur(14px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 0.15);
+      // "निशान-ए-पाकिस्तान" (1.92)
+      tl.fromTo("#m-name span", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out", stagger: 0.32 }, 1.92);
+      tl.fromTo("#m-sub", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 1.0);
+      tl.fromTo("#m-only", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 1.15);
+      tl.to("#m-text", { opacity: 0, filter: "blur(10px)", duration: 0.16, ease: "power3.in" }, 3.22);
+
+      render(0);
+      window.__timelines["medal"] = tl;
+    })();
   </script>
 </template>

@@ -16,6 +16,13 @@
         repeating-linear-gradient(0deg, rgba(236, 229, 211, 0.06) 0 1px, transparent 1px 120px),
         repeating-linear-gradient(90deg, rgba(236, 229, 211, 0.06) 0 1px, transparent 1px 120px);
     }
+    #k-gl {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
     #k-text {
       position: absolute;
       left: 160px;
@@ -28,15 +35,15 @@
       line-height: 0.85;
       letter-spacing: 0.01em;
     }
-    #k-year span {
-      display: inline-block;
-    }
     #k-place {
       margin-top: 36px;
       font-family: var(--font-display);
       font-size: 130px;
       line-height: 0.9;
       text-transform: uppercase;
+    }
+    #k-place span {
+      display: inline-block;
     }
     #k-place .dimword {
       color: var(--dim);
@@ -59,53 +66,10 @@
       font-size: 30px;
       letter-spacing: 0.12em;
     }
-    #k-radar {
-      position: absolute;
-      left: 1180px;
-      top: 220px;
-      width: 640px;
-      height: 640px;
-    }
-    .k-ring {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      border: 2px solid rgba(236, 229, 211, 0.22);
-      border-radius: 50%;
-    }
-    #k-r1 { width: 600px; height: 600px; margin: -300px 0 0 -300px; }
-    #k-r2 { width: 400px; height: 400px; margin: -200px 0 0 -200px; }
-    #k-r3 { width: 200px; height: 200px; margin: -100px 0 0 -100px; }
-    #k-cross-h,
-    #k-cross-v {
-      position: absolute;
-      background: rgba(236, 229, 211, 0.18);
-    }
-    #k-cross-h { left: 0; top: 319px; width: 640px; height: 2px; }
-    #k-cross-v { left: 319px; top: 0; width: 2px; height: 640px; }
-    #k-dot {
-      position: absolute;
-      left: 296px;
-      top: 296px;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: var(--red);
-      box-shadow: 0 0 40px rgba(208, 32, 46, 0.8);
-    }
-    #k-ping {
-      position: absolute;
-      left: 260px;
-      top: 260px;
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      border: 3px solid var(--red);
-    }
     #k-tag {
       position: absolute;
-      left: 360px;
-      top: 250px;
+      left: 0;
+      top: 0;
       font-family: var(--font-mono);
       font-size: 28px;
       letter-spacing: 0.16em;
@@ -115,48 +79,163 @@
   </style>
   <div id="root" data-composition-id="kahuta" data-width="1920" data-height="1080">
     <div id="k-grid" data-layout-ignore></div>
-
-    <div id="k-radar" data-layout-allow-overlap>
-      <div class="k-ring" id="k-r1"></div>
-      <div class="k-ring" id="k-r2"></div>
-      <div class="k-ring" id="k-r3"></div>
-      <div id="k-cross-h"></div>
-      <div id="k-cross-v"></div>
-      <div id="k-ping"></div>
-      <div id="k-dot"></div>
-      <div id="k-tag">TARGET&nbsp;/&nbsp;KRL</div>
-    </div>
+    <canvas id="k-gl" width="1920" height="1080" data-layout-ignore></canvas>
+    <div id="k-tag" data-layout-allow-overflow>KAHUTA · KRL</div>
 
     <div id="k-text">
-      <div id="k-year"><span>1</span><span>9</span><span>7</span><span>8</span></div>
+      <div id="k-year">1978</div>
       <div id="k-place"><span id="k-w1">Kahuta,</span> <span id="k-w2" class="dimword">Pakistan</span></div>
       <div id="k-coords">33.59°N&nbsp;&nbsp;73.38°E</div>
       <div id="k-bar" data-var-text="kbar">COVERT NUCLEAR PROGRAMME</div>
     </div>
   </div>
   <script>
-    const tl = gsap.timeline({ paused: true });
-    // the world behind drifts slowly; titles land and hold
-    tl.fromTo("#k-grid", { x: 0, y: 0 }, { x: -60, y: -30, duration: 5.3, ease: "none" }, 0);
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const DUR = 5.3;
+      const T = window.THREE;
+      const canvas = document.getElementById("k-gl");
+      const CW = 1920, CH = 1080, CX = 0; // canvas size and its x offset in the frame
+      const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(CW, CH, false);
+      renderer.setClearColor(0x000000, 0);
+      const scene = new T.Scene();
+      const camera = new T.PerspectiveCamera(32, CW / CH, 0.1, 50);
+      camera.setViewOffset(CW, CH, -450, 0, CW, CH); // globe sits right of centre
 
+      const D2R = Math.PI / 180;
+      const toVec = (lat, lon, r) => new T.Vector3(
+        r * Math.cos(lat * D2R) * Math.sin(lon * D2R),
+        r * Math.sin(lat * D2R),
+        r * Math.cos(lat * D2R) * Math.cos(lon * D2R)
+      );
 
-    // radar rings come up
-    tl.fromTo([".k-ring", "#k-cross-h", "#k-cross-v"], { opacity: 0.35, scale: 0.92 },
-      { opacity: 1, scale: 1, duration: 0.9, ease: "expo.out", stagger: 0.08 }, 0.3);
+      // tilt (outer) → spin (inner): spinning by -lon brings that longitude to the camera
+      const tilt = new T.Group();
+      const spin = new T.Group();
+      tilt.add(spin);
+      scene.add(tilt);
 
-    // "Pakistan … Kahuta" (1.77 / 2.43)
-    tl.fromTo("#k-w2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 1.77);
-    tl.fromTo("#k-w1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 2.43);
-    tl.fromTo("#k-dot", { scale: 0 }, { scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 2.43);
-    tl.fromTo("#k-ping", { scale: 0.4, opacity: 1 }, { scale: 2.6, opacity: 0, duration: 1.1, ease: "power2.out" }, 2.47);
-    tl.fromTo("#k-coords", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 2.7);
-    tl.fromTo("#k-tag", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 2.8);
+      // dark body occludes the far side of the graticule
+      spin.add(new T.Mesh(new T.SphereGeometry(0.995, 64, 48), new T.MeshBasicMaterial({ color: 0x0d0d0f })));
 
-    // "परमाणु बम" (3.58): the red bar wipes in
-    tl.fromTo("#k-bar", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.45, ease: "expo.out" }, 3.58);
+      // graticule: parallels and meridians every 15° (no borders drawn)
+      const pts = [];
+      for (let lat = -75; lat <= 75; lat += 15) {
+        for (let lon = 0; lon < 360; lon += 3) {
+          pts.push(toVec(lat, lon, 1), toVec(lat, lon + 3, 1));
+        }
+      }
+      for (let lon = 0; lon < 360; lon += 15) {
+        for (let lat = -90; lat < 90; lat += 3) {
+          pts.push(toVec(lat, lon, 1), toVec(lat + 3, lon, 1));
+        }
+      }
+      const grat = new T.LineSegments(
+        new T.BufferGeometry().setFromPoints(pts),
+        new T.LineBasicMaterial({ color: 0xece5d3, transparent: true, opacity: 0.22 })
+      );
+      spin.add(grat);
 
-    // exit: blur swap
-    tl.to(["#k-text", "#k-radar"], { opacity: 0, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, 5.08);
-    window.__timelines["kahuta"] = tl;
+      // rim glow
+      const rim = new T.Mesh(
+        new T.RingGeometry(1.0, 1.08, 96),
+        new T.MeshBasicMaterial({ color: 0xece5d3, transparent: true, opacity: 0.08 })
+      );
+      scene.add(rim);
+
+      // Kahuta pin
+      const KLAT = 33.59, KLON = 73.38;
+      const kN = toVec(KLAT, KLON, 1).normalize();
+      const pin = new T.Group();
+      pin.position.copy(kN);
+      pin.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), kN);
+      spin.add(pin);
+      const stem = new T.Mesh(new T.CylinderGeometry(0.006, 0.006, 1, 8), new T.MeshBasicMaterial({ color: 0xd0202e }));
+      pin.add(stem);
+      const head = new T.Mesh(new T.SphereGeometry(0.026, 24, 16), new T.MeshBasicMaterial({ color: 0xff3344 }));
+      pin.add(head);
+      const rings = [0, 1].map(() => {
+        const m = new T.Mesh(
+          new T.RingGeometry(0.9, 1.0, 64),
+          new T.MeshBasicMaterial({ color: 0xd0202e, transparent: true, opacity: 0, side: T.DoubleSide })
+        );
+        m.rotation.x = -Math.PI / 2;
+        m.position.y = 0.004;
+        pin.add(m);
+        return m;
+      });
+
+      // New Delhi: a small paper dot
+      const delhi = new T.Mesh(new T.SphereGeometry(0.018, 16, 12), new T.MeshBasicMaterial({ color: 0xece5d3 }));
+      delhi.position.copy(toVec(28.61, 77.21, 1.003));
+      spin.add(delhi);
+
+      const tag = document.getElementById("k-tag");
+      const tmp = new T.Vector3();
+      const clamp01 = (x) => Math.max(0, Math.min(1, x));
+      const ease = {
+        io: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2),
+        out: (x) => 1 - Math.pow(1 - x, 4),
+        back: (x) => { const c = 1.6, c3 = c + 1; return 1 + c3 * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); },
+      };
+
+      function render(t) {
+        // spin from 80° west of Kahuta to Kahuta by 2.43 s, then hold with a slow drift
+        const sp = ease.io(clamp01(t / 2.43));
+        spin.rotation.y = -(KLON - 80 + 80 * sp) * D2R - Math.max(0, t - 2.43) * 0.02;
+        tilt.rotation.x = (8 + (KLAT * 0.8 - 8) * sp) * D2R;
+        // camera pushes in after the pin lands
+        const push = ease.io(clamp01((t - 2.5) / 1.4));
+        camera.position.set(0, 0, 4.9 - 0.7 * push);
+        camera.lookAt(0, 0, 0);
+        rim.lookAt(camera.position);
+
+        // pin rises on "कहूटा" (2.43)
+        const rise = clamp01((t - 2.43) / 0.5);
+        const h = 0.32 * ease.back(rise);
+        stem.scale.y = Math.max(0.0001, h);
+        stem.position.y = h / 2;
+        head.position.y = h;
+        head.scale.setScalar(rise > 0 ? 1 : 0.0001);
+
+        // enrichment pulses from "परमाणु बम" (3.58)
+        rings.forEach((m, i) => {
+          const local = t - 3.58 - i * 0.45;
+          if (local < 0) { m.material.opacity = 0; return; }
+          const ph = (local % 0.9) / 0.9;
+          const s = 0.02 + 0.11 * ease.out(ph);
+          m.scale.setScalar(s);
+          m.material.opacity = 0.9 * (1 - ph);
+        });
+
+        // exit fade
+        const out = clamp01((t - 5.08) / 0.18);
+        canvas.style.opacity = String(1 - out);
+        renderer.render(scene, camera);
+
+        // DOM tag follows the pin head
+        head.getWorldPosition(tmp);
+        tmp.project(camera);
+        const px = CX + (tmp.x * 0.5 + 0.5) * CW;
+        const py = (-tmp.y * 0.5 + 0.5) * CH;
+        tag.style.transform = `translate(${(px + 110).toFixed(1)}px, ${(py - 70).toFixed(1)}px)`;
+        tag.style.opacity = String(clamp01((t - 2.75) / 0.25) * (1 - out));
+      }
+
+      tl.eventCallback("onUpdate", () => render(tl.time()));
+      tl.to({}, { duration: DUR }, 0);
+
+      tl.fromTo("#k-grid", { x: 0, y: 0 }, { x: -60, y: -30, duration: DUR, ease: "none" }, 0);
+      tl.fromTo("#k-w2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 1.77);
+      tl.fromTo("#k-w1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 2.43);
+      tl.fromTo("#k-coords", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 2.7);
+      tl.fromTo("#k-bar", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.45, ease: "expo.out" }, 3.58);
+      tl.to("#k-text", { opacity: 0, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, 5.08);
+
+      render(0);
+      window.__timelines["kahuta"] = tl;
+    })();
   </script>
 </template>

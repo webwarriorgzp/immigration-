@@ -57,6 +57,24 @@
       background: repeating-linear-gradient(90deg, var(--red) 0 22px, transparent 22px 36px);
       transform-origin: 0 50%;
     }
+    #c-wave {
+      position: absolute;
+      left: 700px;
+      top: 540px;
+    }
+    #c-wave rect {
+      fill: var(--red);
+    }
+    .c-pk {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ff4455;
+      box-shadow: 0 0 18px rgba(255, 68, 85, 0.9);
+    }
     #c-phone {
       position: absolute;
       left: 920px;
@@ -115,6 +133,42 @@
     </div>
 
     <div id="c-line" data-layout-ignore></div>
+    <svg id="c-wave" width="520" height="80" viewBox="0 0 520 80" data-layout-ignore>
+        <rect class="c-bar" x="4.0" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="20.8" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="37.6" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="54.4" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="71.2" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="88.0" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="104.8" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="121.6" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="138.4" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="155.2" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="172.0" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="188.8" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="205.6" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="222.4" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="239.2" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="256.0" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="272.8" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="289.6" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="306.4" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="323.2" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="340.0" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="356.8" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="373.6" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="390.4" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="407.2" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="424.0" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="440.8" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="457.6" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="474.4" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="491.2" y="40" width="8" height="2" rx="4" />
+        <rect class="c-bar" x="508.0" y="40" width="8" height="2" rx="4" />
+    </svg>
+    <div class="c-pk" id="c-pk1"></div>
+    <div class="c-pk" id="c-pk2"></div>
+    <div class="c-pk" id="c-pk3"></div>
     <div id="c-phone">
       <svg viewBox="0 0 24 24" fill="none" stroke="#d0202e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>
@@ -149,6 +203,37 @@
     tl.fromTo("#c-claim-t span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.09 }, 4.2);
     tl.fromTo("#c-src", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.3);
     // hard cut out into the network montage
+    // 2D call signal: packets run Delhi → Islamabad and the voice waveform moves while the call is live
+    (function () {
+      const bars = Array.from(document.querySelectorAll("#c-wave .c-bar"));
+      const pks = ["#c-pk1", "#c-pk2", "#c-pk3"].map((q) => document.querySelector(q));
+      const clamp01 = (x) => Math.max(0, Math.min(1, x));
+      const X0 = 700, X1 = 1220, Y = 465;
+      function draw(t) {
+        const live = clamp01((t - 3.0) / 0.3) * (1 - clamp01((t - 5.45) / 0.2));
+        bars.forEach((b, i) => {
+          const u = i / (bars.length - 1);
+          const env = Math.sin(Math.PI * u);
+          const v = 0.5 + 0.5 * Math.sin(t * 13.1 + i * 0.9) * Math.sin(t * 5.3 + i * 0.37);
+          const h = 2 + live * env * (8 + 62 * v);
+          b.setAttribute("height", h.toFixed(1));
+          b.setAttribute("y", (40 - h / 2).toFixed(1));
+        });
+        pks.forEach((el, k) => {
+          const local = t - 3.35 - k * 0.38;
+          if (local < 0 || live <= 0) { el.style.opacity = "0"; return; }
+          const ph = (local % 1.1) / 1.1;
+          const x = X0 + (X1 - X0) * ph;
+          // packets hide while passing under the phone badge
+          const nearPhone = Math.abs(x - 960) < 46 ? 0 : 1;
+          el.style.transform = `translate(${(x - 7).toFixed(1)}px, ${Y - 7}px)`;
+          el.style.opacity = String(live * nearPhone * Math.sin(Math.PI * ph));
+        });
+      }
+      const proxy = { t: 0 };
+      tl.fromTo(proxy, { t: 0 }, { t: 5.7, duration: 5.7, ease: "none", onUpdate: () => draw(proxy.t) }, 0);
+      draw(0);
+    })();
     window.__timelines["call"] = tl;
   </script>
 </template>
