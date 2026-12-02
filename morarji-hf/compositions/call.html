@@ -1,0 +1,154 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      color: var(--paper);
+    }
+    #c-stamp {
+      position: absolute;
+      left: 760px;
+      top: 150px;
+      width: 400px;
+      padding: 10px 0 4px;
+      text-align: center;
+      border: 6px solid var(--red);
+      color: var(--red);
+      font-family: var(--font-display);
+      font-size: 110px;
+      line-height: 1;
+      letter-spacing: 0.08em;
+    }
+    .c-card {
+      position: absolute;
+      top: 400px;
+      width: 620px;
+    }
+    #c-left { left: 160px; }
+    #c-right { right: 160px; text-align: right; }
+    .c-kicker {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      letter-spacing: 0.2em;
+      color: var(--dim);
+    }
+    .c-name {
+      margin-top: 10px;
+      font-family: var(--font-display);
+      font-size: 104px;
+      line-height: 0.9;
+      text-transform: uppercase;
+    }
+    .c-role {
+      margin-top: 14px;
+      font-family: var(--font-mono);
+      font-size: 28px;
+      letter-spacing: 0.12em;
+      color: var(--paper);
+      opacity: 0.75;
+    }
+    #c-line {
+      position: absolute;
+      left: 700px;
+      top: 470px;
+      width: 520px;
+      height: 4px;
+      background: repeating-linear-gradient(90deg, var(--red) 0 22px, transparent 22px 36px);
+      transform-origin: 0 50%;
+    }
+    #c-phone {
+      position: absolute;
+      left: 920px;
+      top: 432px;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--ground);
+      border: 3px solid var(--red);
+    }
+    #c-phone svg {
+      position: absolute;
+      left: 18px;
+      top: 18px;
+      width: 40px;
+      height: 40px;
+    }
+    #c-claim {
+      position: absolute;
+      left: 160px;
+      right: 160px;
+      top: 700px;
+      text-align: center;
+    }
+    #c-claim-k {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      letter-spacing: 0.24em;
+      color: var(--red);
+    }
+    #c-claim-t {
+      margin-top: 12px;
+      font-family: var(--font-display);
+      font-size: 104px;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    #c-claim-t span {
+      display: inline-block;
+    }
+    #c-src {
+      margin-top: 18px;
+      font-family: var(--font-mono);
+      font-size: 28px;
+      letter-spacing: 0.08em;
+      color: var(--dim);
+    }
+  </style>
+  <div id="root" data-composition-id="call" data-width="1920" data-height="1080">
+    <div id="c-stamp">ALLEGED</div>
+
+    <div class="c-card" id="c-left">
+      <div class="c-kicker">NEW DELHI</div>
+      <div class="c-name">Morarji Desai</div>
+      <div class="c-role">PRIME MINISTER · 1977–79</div>
+    </div>
+
+    <div id="c-line" data-layout-ignore></div>
+    <div id="c-phone">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#d0202e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>
+      </svg>
+    </div>
+
+    <div class="c-card" id="c-right">
+      <div class="c-kicker">ISLAMABAD</div>
+      <div class="c-name">Gen. Zia-ul-Haq</div>
+      <div class="c-role">MILITARY RULER OF PAKISTAN</div>
+    </div>
+
+    <div id="c-claim">
+      <div id="c-claim-k">THE CLAIM</div>
+      <div id="c-claim-t"><span>“India</span> <span>knows</span> <span>about</span> <span>Kahuta.”</span></div>
+      <div id="c-src">Paraphrased · per former Indian intelligence officials</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // "दावा है" (1.22): stamp slams in
+    tl.fromTo("#c-stamp", { opacity: 0, scale: 1.7, rotation: -6 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.22, ease: "power4.out" }, 1.18);
+    // "मोरारजी देसाई" (1.90)
+    tl.fromTo("#c-left > *", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out", stagger: 0.07 }, 1.9);
+    // "फ़ोन" (2.95): the line draws toward Islamabad
+    tl.fromTo("#c-line", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.inOut" }, 2.85);
+    tl.fromTo("#c-phone", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.5)" }, 2.95);
+    // "ज़िया" (3.40)
+    tl.fromTo("#c-right > *", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out", stagger: 0.07 }, 3.4);
+    // "भारत को सब पता है" (4.53)
+    tl.fromTo("#c-claim-k", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 4.1);
+    tl.fromTo("#c-claim-t span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.09 }, 4.2);
+    tl.fromTo("#c-src", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.3);
+    // hard cut out into the network montage
+    window.__timelines["call"] = tl;
+  </script>
+</template>

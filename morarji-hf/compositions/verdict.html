@@ -1,0 +1,76 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      color: var(--paper);
+    }
+    #v-flood {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 60%, #3a0a0f 0%, #0a0a0b 70%);
+    }
+    #v-proven {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 380px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 240px;
+      line-height: 1;
+      color: var(--red);
+      text-transform: uppercase;
+      transform-origin: 50% 50%;
+    }
+    #v-q {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 400px;
+      text-align: center;
+    }
+    #v-a,
+    #v-b {
+      font-family: var(--font-display);
+      font-size: 190px;
+      line-height: 0.95;
+      text-transform: uppercase;
+    }
+    #v-b {
+      color: var(--red);
+    }
+    #v-or {
+      margin: 10px 0;
+      font-family: var(--font-mono);
+      font-size: 34px;
+      letter-spacing: 0.4em;
+      color: var(--dim);
+    }
+  </style>
+  <div id="root" data-composition-id="verdict" data-width="1920" data-height="1080">
+    <div id="v-flood" data-layout-ignore></div>
+    <div id="v-proven" data-var-text="proven">Never proven.</div>
+    <div id="v-q" data-layout-allow-overlap>
+      <div id="v-a" data-var-text="qa">Statesman</div>
+      <div id="v-or">— OR —</div>
+      <div id="v-b" data-var-text="qb">Security risk?</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // "आरोप कभी साबित नहीं हुआ" (0.15)
+    tl.fromTo("#v-proven", { opacity: 0, scale: 1.35, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.13);
+    // moves up out of the way as the question begins
+    tl.to("#v-proven", { y: -250, scale: 0.42, duration: 0.5, ease: "power3.inOut" }, 1.55);
+    // "राजनेता" (1.89)
+    tl.fromTo("#v-a", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 1.89);
+    // "या" (2.89)
+    tl.fromTo("#v-or", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 2.85);
+    // "ख़तरा" (2.99): the payoff, ground floods red
+    tl.fromTo("#v-b", { opacity: 0, scale: 1.25, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 2.97);
+    tl.fromTo("#v-flood", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.inOut" }, 2.97);
+    window.__timelines["verdict"] = tl;
+  </script>
+</template>

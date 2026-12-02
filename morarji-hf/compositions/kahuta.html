@@ -1,0 +1,162 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      color: var(--paper);
+    }
+    #k-grid {
+      position: absolute;
+      left: -120px;
+      top: -120px;
+      width: 2160px;
+      height: 1320px;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(236, 229, 211, 0.06) 0 1px, transparent 1px 120px),
+        repeating-linear-gradient(90deg, rgba(236, 229, 211, 0.06) 0 1px, transparent 1px 120px);
+    }
+    #k-text {
+      position: absolute;
+      left: 160px;
+      top: 230px;
+      width: 900px;
+    }
+    #k-year {
+      font-family: var(--font-display);
+      font-size: 330px;
+      line-height: 0.85;
+      letter-spacing: 0.01em;
+    }
+    #k-year span {
+      display: inline-block;
+    }
+    #k-place {
+      margin-top: 36px;
+      font-family: var(--font-display);
+      font-size: 130px;
+      line-height: 0.9;
+      text-transform: uppercase;
+    }
+    #k-place .dimword {
+      color: var(--dim);
+    }
+    #k-coords {
+      margin-top: 18px;
+      font-family: var(--font-mono);
+      font-size: 28px;
+      letter-spacing: 0.14em;
+      color: var(--dim);
+    }
+    #k-bar {
+      margin-top: 34px;
+      display: inline-block;
+      padding: 14px 22px;
+      background: var(--red);
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 30px;
+      letter-spacing: 0.12em;
+    }
+    #k-radar {
+      position: absolute;
+      left: 1180px;
+      top: 220px;
+      width: 640px;
+      height: 640px;
+    }
+    .k-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      border: 2px solid rgba(236, 229, 211, 0.22);
+      border-radius: 50%;
+    }
+    #k-r1 { width: 600px; height: 600px; margin: -300px 0 0 -300px; }
+    #k-r2 { width: 400px; height: 400px; margin: -200px 0 0 -200px; }
+    #k-r3 { width: 200px; height: 200px; margin: -100px 0 0 -100px; }
+    #k-cross-h,
+    #k-cross-v {
+      position: absolute;
+      background: rgba(236, 229, 211, 0.18);
+    }
+    #k-cross-h { left: 0; top: 319px; width: 640px; height: 2px; }
+    #k-cross-v { left: 319px; top: 0; width: 2px; height: 640px; }
+    #k-dot {
+      position: absolute;
+      left: 296px;
+      top: 296px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 40px rgba(208, 32, 46, 0.8);
+    }
+    #k-ping {
+      position: absolute;
+      left: 260px;
+      top: 260px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 3px solid var(--red);
+    }
+    #k-tag {
+      position: absolute;
+      left: 360px;
+      top: 250px;
+      font-family: var(--font-mono);
+      font-size: 28px;
+      letter-spacing: 0.16em;
+      color: var(--red);
+      white-space: nowrap;
+    }
+  </style>
+  <div id="root" data-composition-id="kahuta" data-width="1920" data-height="1080">
+    <div id="k-grid" data-layout-ignore></div>
+
+    <div id="k-radar" data-layout-allow-overlap>
+      <div class="k-ring" id="k-r1"></div>
+      <div class="k-ring" id="k-r2"></div>
+      <div class="k-ring" id="k-r3"></div>
+      <div id="k-cross-h"></div>
+      <div id="k-cross-v"></div>
+      <div id="k-ping"></div>
+      <div id="k-dot"></div>
+      <div id="k-tag">TARGET&nbsp;/&nbsp;KRL</div>
+    </div>
+
+    <div id="k-text">
+      <div id="k-year"><span>1</span><span>9</span><span>7</span><span>8</span></div>
+      <div id="k-place"><span id="k-w1">Kahuta,</span> <span id="k-w2" class="dimword">Pakistan</span></div>
+      <div id="k-coords">33.59°N&nbsp;&nbsp;73.38°E</div>
+      <div id="k-bar" data-var-text="kbar">COVERT NUCLEAR PROGRAMME</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // the world behind drifts slowly; titles land and hold
+    tl.fromTo("#k-grid", { x: 0, y: 0 }, { x: -60, y: -30, duration: 5.3, ease: "none" }, 0);
+
+
+    // radar rings come up
+    tl.fromTo([".k-ring", "#k-cross-h", "#k-cross-v"], { opacity: 0.35, scale: 0.92 },
+      { opacity: 1, scale: 1, duration: 0.9, ease: "expo.out", stagger: 0.08 }, 0.3);
+
+    // "Pakistan … Kahuta" (1.77 / 2.43)
+    tl.fromTo("#k-w2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 1.77);
+    tl.fromTo("#k-w1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 2.43);
+    tl.fromTo("#k-dot", { scale: 0 }, { scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 2.43);
+    tl.fromTo("#k-ping", { scale: 0.4, opacity: 1 }, { scale: 2.6, opacity: 0, duration: 1.1, ease: "power2.out" }, 2.47);
+    tl.fromTo("#k-coords", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 2.7);
+    tl.fromTo("#k-tag", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 2.8);
+
+    // "परमाणु बम" (3.58): the red bar wipes in
+    tl.fromTo("#k-bar", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.45, ease: "expo.out" }, 3.58);
+
+    // exit: blur swap
+    tl.to(["#k-text", "#k-radar"], { opacity: 0, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, 5.08);
+    window.__timelines["kahuta"] = tl;
+  </script>
+</template>

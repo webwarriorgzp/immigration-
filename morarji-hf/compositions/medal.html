@@ -1,0 +1,100 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      color: var(--paper);
+    }
+    #m-glow {
+      position: absolute;
+      left: 1040px;
+      top: 140px;
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(201, 162, 74, 0.22) 0%, rgba(201, 162, 74, 0) 65%);
+    }
+    #m-emblem {
+      position: absolute;
+      left: 1190px;
+      top: 290px;
+      width: 500px;
+      height: 500px;
+    }
+    #m-text {
+      position: absolute;
+      left: 160px;
+      top: 250px;
+      width: 1000px;
+    }
+    #m-year {
+      font-family: var(--font-display);
+      font-size: 220px;
+      line-height: 0.85;
+    }
+    #m-name {
+      margin-top: 30px;
+      font-family: var(--font-display);
+      font-size: 150px;
+      line-height: 0.9;
+      color: var(--gold);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    #m-name span {
+      display: inline-block;
+    }
+    #m-sub {
+      margin-top: 24px;
+      font-family: var(--font-mono);
+      font-size: 30px;
+      letter-spacing: 0.1em;
+    }
+    #m-only {
+      margin-top: 14px;
+      font-family: var(--font-mono);
+      font-size: 30px;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+    }
+  </style>
+  <div id="root" data-composition-id="medal" data-width="1920" data-height="1080">
+    <div id="m-glow" data-layout-ignore></div>
+    <svg id="m-emblem" viewBox="-100 -100 200 200" aria-hidden="true">
+      <g id="m-rays" fill="#c9a24a">
+        <polygon points="0,-96 12,-30 -12,-30" />
+        <polygon points="0,-96 12,-30 -12,-30" transform="rotate(45)" />
+        <polygon points="0,-96 12,-30 -12,-30" transform="rotate(90)" />
+        <polygon points="0,-96 12,-30 -12,-30" transform="rotate(135)" />
+        <polygon points="0,-96 12,-30 -12,-30" transform="rotate(180)" />
+        <polygon points="0,-96 12,-30 -12,-30" transform="rotate(225)" />
+        <polygon points="0,-96 12,-30 -12,-30" transform="rotate(270)" />
+        <polygon points="0,-96 12,-30 -12,-30" transform="rotate(315)" />
+      </g>
+      <circle r="44" fill="#0a0a0b" stroke="#c9a24a" stroke-width="5" />
+      <circle r="34" fill="none" stroke="#c9a24a" stroke-width="1.5" />
+      <path d="M8,-18 A20,20 0 1,0 8,18 A15,15 0 1,1 8,-18 Z" fill="#c9a24a" />
+      <polygon points="14,-6 17,-1 22,-1 18,2 20,7 14,4 9,7 11,2 7,-1 12,-1" fill="#c9a24a" />
+    </svg>
+    <div id="m-text">
+      <div id="m-year">1990</div>
+      <div id="m-name" data-var-text="award"><span>Nishan-e-</span><span>Pakistan</span></div>
+      <div id="m-sub">Pakistan's highest civilian honour</div>
+      <div id="m-only">The only Indian ever to receive it</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // arrives from the whip: lands blurred, sharpens
+    tl.fromTo("#m-year", { opacity: 0, x: 160, filter: "blur(14px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 0.15);
+    tl.fromTo("#m-glow", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power2.out" }, 0.6);
+    tl.fromTo("#m-emblem", { opacity: 0, scale: 0.7, rotation: -25 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.9, ease: "expo.out" }, 0.9);
+    // "निशान-ए-पाकिस्तान" (1.92)
+    tl.fromTo("#m-name span", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out", stagger: 0.32 }, 1.92);
+    tl.fromTo("#m-sub", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 1.0);
+    tl.fromTo("#m-only", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 1.15);
+    // exit
+    tl.to(["#m-text", "#m-emblem", "#m-glow"], { opacity: 0, filter: "blur(10px)", duration: 0.16, ease: "power3.in" }, 3.22);
+    window.__timelines["medal"] = tl;
+  </script>
+</template>

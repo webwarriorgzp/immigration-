@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: var(--font-mono);
+      color: var(--dim);
+    }
+    #fr-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.55) 100%);
+    }
+    #fr-label {
+      position: absolute;
+      left: 120px;
+      top: 72px;
+      font-size: 28px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+    #fr-label b {
+      color: var(--red);
+      font-weight: 700;
+    }
+    #fr-note {
+      position: absolute;
+      right: 120px;
+      bottom: 72px;
+      font-size: 28px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+  </style>
+  <div id="root" data-composition-id="frame" data-width="1920" data-height="1080">
+    <div id="fr-vignette" data-layout-ignore></div>
+    <div id="fr-label" class="clip" data-start="0" data-duration="21.5"><b>●</b>&nbsp; THE KAHUTA ALLEGATION</div>
+    <div id="fr-note" class="clip" data-start="0" data-duration="21.5" data-var-text="note">Contested claim · Never proven</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#fr-label", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.1);
+    tl.fromTo("#fr-note", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.3);
+    window.__timelines["frame"] = tl;
+  </script>
+</template>
