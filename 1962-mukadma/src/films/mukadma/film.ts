@@ -463,8 +463,10 @@ function shots(): Shot[] {
     act: (t, f) => {
       f.docks([0.25, 0.25, 0.25]);
       f.court.judge = 1;
-      f.threads(1, 1, 1, 1, 0.35);
-      if (t > s(413)) f.threads(0, 0, 0, 0);
+      // round 8: the knot loosens and the threads draw back on "दूसरी तरफ़ कई इतिहासकार कहते हैं"; they used to hang across
+      // the frame for the whole other view, and the shot is meant to be the empty court
+      const k = ab(s(394), s(400), t), u = 1 - k;
+      f.threads(u, u, u, 1 - ab(s(394), s(397), t), 0.35 + 0.65 * u);
     },
   });
   S.push({
