@@ -4,3 +4,4 @@ work/
 __pycache__/
 .env
 public/mukadma/voice*.wav
+public/mukadma/score_temp.wav
