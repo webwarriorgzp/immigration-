@@ -404,20 +404,20 @@ function shots(): Shot[] {
   S.push({
     id: '8b a report: the Henderson Brooks file',
     a: s(319), b: s(332), look: DESK_L, dissolve: true, hand: 0.4, aperture: 2.5,
-    cam: push(s(319), s(332), FC.clone().add(V(0.9, 0.9, 1.4)), FC.clone().add(V(0.35, 0.75, 0.75)), FC.clone().add(V(0, 0, -0.05)), FC.clone().add(V(0, 0, -0.15)), 40, 36),
+    cam: push(s(319), s(332), FC.clone().add(V(0.9, 1.2, 1.6)), FC.clone().add(V(0.45, 1.1, 1.1)), FC.clone().add(V(0, 0, -0.05)), FC.clone().add(V(0, 0, -0.1)), 40, 38), // round 5: the cover's name ran out of frame
     act: (t, f) => f.desk(t, 1e9, 1e9),
   });
   S.push({
     id: '8c never made public: stamped, locked away',
     a: s(332), b: s(344), look: DESK_L, hand: 0.5, aperture: 1.2,
     cam: (t) => {
-      const k = easeInOutCubic(remap(t, s(339) - 0.3, s(341)));
-      const a1 = { pos: FC.clone().add(V(0.15, 1.15, 0.85)), tgt: FC.clone().add(V(0, 0, 0.1)) };
+      const k = easeInOutCubic(remap(t, s(340) - 0.3, s(341) + 0.2)); // round 5: the stamp held 0.8 s, now about 1.6 s
+      const a1 = { pos: FC.clone().add(V(0.15, 1.75, 1.15)), tgt: FC.clone().add(V(0, 0, 0.08)) }; // round 5: the whole stamp in frame
       const a2 = { pos: SAFE.clone().add(V(-0.9, 1.4, 2.2)), tgt: SAFE.clone().add(V(-0.1, 0.65, 0.2)) };
       const c = { pos: drift(a1.pos.clone().lerp(a2.pos, k), t), tgt: a1.tgt.clone().lerp(a2.tgt, k), fov: lerp(40, 42, k) };
-      return shake(c, t, s(337) + 0.25, 0.012, 8);
+      return shake(c, t, s(335) + 0.25, 0.012, 8);
     },
-    act: (t, f) => f.desk(t, s(337), s(339)),
+    act: (t, f) => f.desk(t, s(335), s(340)),
   });
   joinAt(S, '8b', s(332), 1.0);
 
@@ -450,7 +450,7 @@ function shots(): Shot[] {
       f.docks([1, 1, 1]);
       f.court.judge = 0.6;
       f.threads(1, 1, 1, ab(s(388), s(390), t));
-      f.showText('system', ab(s(390), s(390) + 0.4, t), KNOT.clone().add(V(0, 0.75, 0)), easeOutBack(ab(s(390), s(390) + 0.6, t)));
+      f.showText('system', ab(s(390), s(390) + 0.4, t), KNOT.clone().add(V(0, 0.4, 0.35)), easeOutBack(ab(s(390), s(390) + 0.6, t)));
     },
   });
   joinAt(S, '9b', s(382), 1.1);
@@ -541,7 +541,7 @@ export class Film {
       ['dalvi', 'ब्रिगेडियर जे.पी. दलवी', 0.72, '#fff2dc', ['ब्रिगेडियर', 'जे.पी. दलवी']], // round 4: two lines, it was cut off
       ['notready', 'सेना तैयार नहीं', 0.4, '#ffd2c8'],
       ['resigned', 'इस्तीफ़ा', 0.45, '#ffd2c8'],
-      ['system', 'पूरी व्यवस्था', 0.42, '#fff2dc'],
+      ['system', 'पूरी व्यवस्था', 0.4, '#fff2dc', ['पूरी', 'व्यवस्था']], // round 5: two lines, it ran off the frame
     ];
     for (const [k, txt, h, c, lines] of T) {
       const m = label(txt, { h, color: c, stroke: '#120c0a', emissive: 0.9, lines });
@@ -802,7 +802,8 @@ export class Film {
     w.mapLamp.intensity = 22 * look.mapLamp; // round 1: 140 blew the map out to white
     w.chessLamp.intensity = 9 * look.chessLamp; // round 1: 70 blew the board out
     w.wardLight.intensity = 6 * look.ward; // round 2: 16 blew out the phone and the pillow
-    w.lampLight.intensity = 9 * look.desk;
+    w.lampLight.intensity = 6 * look.desk; // round 5: 9 blew out the file's left half
+    w.safeLight.intensity = 2.2 * look.desk;
     w.snow.points.visible = look.snow > 0;
     w.snow.mat.uniforms.uAmount.value = look.snow;
     w.snow.mat.uniforms.uCenter.value.copy(cam.pos).lerp(cam.tgt, 0.3);

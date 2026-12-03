@@ -186,6 +186,7 @@ export interface World {
   snow: Snow;
   motes: Motes;
   lampLight: THREE.PointLight; // the desk lamp (scene 8)
+  safeLight: THREE.PointLight; // round 5: a low warm fill on the safe (it sat in black)
   wardLight: THREE.PointLight;
   mapLamp: THREE.SpotLight;
   chessLamp: THREE.SpotLight;
@@ -831,7 +832,10 @@ export function buildWorld(scene: THREE.Scene): World {
     c.fillStyle = '#c0201a';
     c.lineWidth = 14;
     c.strokeRect(14, 14, 484, 172);
-    c.font = '900 110px Inter';
+    // round 5: fitted to the box (at 110px "TOP SECRET" ran past both ends of it)
+    let px = 110;
+    c.font = `900 ${px}px Inter`;
+    while (c.measureText('TOP SECRET').width > 430 && px > 40) c.font = `900 ${--px}px Inter`;
     c.textAlign = 'center';
     c.textBaseline = 'middle';
     c.fillText('TOP SECRET', 256, 104);
@@ -841,7 +845,7 @@ export function buildWorld(scene: THREE.Scene): World {
       c.fillRect((i * 131) % 512, (i * 71) % 200, 3 + (i % 4), 2 + (i % 3));
     }
   });
-  const stampMark = mesh(new THREE.PlaneGeometry(0.5, 0.195), new THREE.MeshStandardMaterial({ map: markTex, transparent: true, alphaTest: 0.05, roughness: 0.9 }), file, 0, 0.028, 0.15, false);
+  const stampMark = mesh(new THREE.PlaneGeometry(0.42, 0.164), new THREE.MeshStandardMaterial({ map: markTex, transparent: true, alphaTest: 0.05, roughness: 0.9 }), file, 0, 0.028, 0.15, false);
   stampMark.rotation.x = -Math.PI / 2;
   stampMark.rotation.z = 0.12;
   stampMark.visible = false;
@@ -876,6 +880,9 @@ export function buildWorld(scene: THREE.Scene): World {
   const lampLight = new THREE.PointLight('#ffcf8a', 0, 7, 1.7);
   lampLight.position.copy(DESK).add(V(-1.1, 1.75, 0.3));
   root.add(lampLight);
+  const safeLight = new THREE.PointLight('#ffc888', 0, 4, 1.6);
+  safeLight.position.copy(SAFE).add(V(-0.7, 1.7, 1.3));
+  root.add(safeLight);
   // the desk lamp: a green banker's shade
   box(0.1, 0.5, 0.1, std('#b08a3a', 0.4, 0.6), desk, -1.1, 1.15, 0.0);
   const shade = mesh(new THREE.CylinderGeometry(0.1, 0.28, 0.18, 24, 1, true), std('#1e5a3a', 0.4, 0.2, { side: THREE.DoubleSide }), desk, -1.1, 1.45, 0.1);
@@ -890,6 +897,6 @@ export function buildWorld(scene: THREE.Scene): World {
   return {
     spots, cones, plates, judgeSpot, judgeCone, threads, knot, options, title: [t1, t2], blueFlags, redFlags, spread, mapLabels,
     hand, pieces, pawnsUp, wire, handset, valleyMarks: { blue, red }, rings, order, stamp, stampMark, file, safeDoor, safeDial,
-    snow, motes, lampLight, wardLight, mapLamp, chessLamp,
+    snow, motes, lampLight, safeLight, wardLight, mapLamp, chessLamp,
   };
 }
