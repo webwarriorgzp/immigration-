@@ -38,7 +38,7 @@ Switching off a WordPress plugin doesn't remove it.
 
 The files stay on your server. And if that plugin has a security hole, it can still be used to get into your site.
 
-This matters more than most owners realise. Patchstack, a WordPress security company, tracks reported vulnerabilities every year. Around 97% of them are in plugins, not in WordPress itself.
+This matters more than most owners realise. Patchstack, a WordPress security company, counted 11,334 new WordPress vulnerabilities in 2025. About 91% were in plugins. Only 6 were in WordPress itself.
 
 So the plugins page is where your risk lives.
 
