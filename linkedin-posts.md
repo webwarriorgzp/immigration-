@@ -1,148 +1,151 @@
-# LinkedIn posts for ShopifyDeveloperPro
+# LinkedIn posts for Anuj Kumar, Managing Director @ BlazeThink
 
-Written with the content-principles skill. The reader in mind: a founder or ecommerce lead running a Shopify store doing roughly $1–10M a year, who suspects the store is leaking money but isn't a developer.
+Written with the content-principles skill, in your voice (first person, as the person who runs the team).
 
-Anything in [brackets] needs your real number or story. Don't post a made-up figure: the posts work because the specifics are true.
+The one reader in mind: a small business owner (a clinic, a shop, a consultant, a local service) who has a WordPress website, isn't technical, and quietly suspects the site isn't bringing in work.
 
----
-
-## Post 1: Dead apps still running
-
-You deleted that app eight months ago.
-
-Your store is still loading it.
-
-Many Shopify apps, especially older ones, wrote their code straight into your theme files.
-
-Uninstalling removes the app.
-It doesn't remove the code.
-
-So the snippet keeps loading. On every page, for every visitor, slowing down a store that isn't even using it.
-
-On a recent audit we found [X] leftover snippets from apps the brand had forgotten they ever installed.
-
-You don't need to code to check yours. It takes ten minutes:
-
-1. Online Store → Themes → Duplicate your live theme (always work on the copy).
-2. On the copy, click Edit code.
-3. Open the Snippets folder.
-4. Look for any file named after an app you no longer use.
-5. Search theme.liquid for that name to see where it's loaded.
-
-Found some? Remove them on the copy, preview the store, then publish.
-
-If you're not sure what a file does, leave it alone and ask someone who is. Removing the wrong one breaks things fast.
+Anything in [brackets] needs your real number or story. Please don't post invented figures. A true specific detail is the strongest line in any post.
 
 ---
 
-## Post 2: The checkout number nobody plans for
+## Post 1: The form that never sent
 
-Nearly half the shoppers who quit your checkout leave for one reason.
+Your website's contact form might be working perfectly.
 
-It isn't your price.
+And still not reaching you.
 
-It's a number they only saw after they'd decided to buy.
+By default, WordPress sends form emails in a way that many inboxes treat as suspicious. So the enquiry is sent. It just lands in spam, or never arrives at all.
 
-Baymard Institute asks shoppers why they abandon checkout. The top answer, every year: extra costs that were too high. Shipping, tax, fees. About 48% of people give it.
+No error. No warning. The customer thinks they contacted you. You think nobody's interested.
 
-Look at the sequence from their side:
+[Real story: "Last year a client told us enquiries had 'dried up'. We tested the form. Every message for X weeks had gone to spam."]
 
-They pick a $60 product.
-They decide it's worth $60.
-They tap Checkout.
-Now it's $74.
+Test yours today. It takes two minutes:
 
-The product didn't get worse. The deal changed after they'd agreed to it.
+1. Open your website on your phone.
+2. Fill in your own contact form.
+3. Wait five minutes. Check your inbox and your spam folder.
 
-Three fixes, cheapest first:
+If it didn't arrive, the usual fix is an SMTP plugin connected to a proper email account. Your web person can set it up in under an hour.
 
-→ Show the shipping cost (or "free over $X") on the product page, not just in checkout.
-→ Add a progress bar to the cart: "You're $12 away from free shipping."
-→ If you can absorb shipping into the price, test it. "$68, free shipping" often beats "$60 + $8".
-
-None of these needs a redesign. All of them change what the shopper expects before the moment they decide.
+Then repeat the test once a month. Forms break quietly after updates.
 
 ---
 
-## Post 3: The migration line item that decides your Google traffic
+## Post 2: The plugin you switched off is still there
 
-Moving your store to Shopify changes every URL you have.
+Switching off a WordPress plugin doesn't remove it.
 
-Every one.
+The files stay on your server. And if that plugin has a security hole, it can still be used to get into your site.
 
-Shopify puts products under /products/ and collections under /collections/. You can't change that. So the address Google has ranked for years stops existing the day you launch.
+This matters more than most owners realise. Patchstack, a WordPress security company, tracks reported vulnerabilities every year. Around 97% of them are in plugins, not in WordPress itself.
 
-If nothing points the old address at the new one, Google finds a dead page. Then it drops the ranking.
+So the plugins page is where your risk lives.
 
-The fix is boring, and it decides whether launch week goes well or badly: a redirect map.
+Here's a 10-minute clean-up:
 
-One spreadsheet. Two columns.
-Old URL → new URL.
+→ Take a backup first. Always.
+→ Go to Plugins. Look at everything marked "Inactive".
+→ If you haven't used it in months, delete it. Don't just leave it switched off.
+→ For the active ones, check "Last updated". A plugin nobody has updated in two years is a plugin nobody is fixing.
+→ Turn on updates, or have someone check them every month.
 
-How to build it:
-
-1. Export every URL from your current site, plus the list from Google Search Console (that list shows which pages actually get clicks).
-2. Match each old page to its closest new page. Product to product, category to collection. Not everything to the homepage.
-3. Import the sheet in Shopify: Online Store → Navigation → URL Redirects → Import.
-4. After launch, check the "Not found" pages report in Search Console every day for two weeks.
-
-The pages that get the most clicks get mapped first and checked by hand.
-
-If your agency's migration plan doesn't mention a redirect map, ask them where it is.
+Fewer plugins also means a faster site. You get both.
 
 ---
 
-## Post 4: You probably don't need a redesign
+## Post 3: The five-second homepage test
+
+A new visitor gives your homepage about five seconds.
+
+In that time, they need three answers:
+
+What do you do?
+Is it for someone like me?
+How do I reach you?
+
+Most small business homepages answer none of them above the fold. They open with a slider, a stock photo and "Welcome to our website".
+
+Try this tonight. Open your homepage on your phone. Don't scroll. Cover your logo with your thumb.
+
+Can a stranger tell what you sell and where? Can they tap to call you?
+
+If not, three changes fix most of it:
+
+→ Replace the welcome line with one plain sentence. "Family dental clinic in [area], open Saturdays" beats "Your smile is our passion".
+→ Put your phone number at the top, as a link that dials when tapped.
+→ Put one button above the fold that says exactly what happens next. "Book a free consultation", not "Learn more".
+
+No redesign needed. Just answers, sooner.
+
+---
+
+## Post 4: For local customers, your website isn't the first thing they see
+
+When someone searches "[your service] near me", they usually don't see your website first.
+
+They see the map. Three businesses, star ratings, a call button.
+
+That's your Google Business Profile. For a lot of local businesses, it gets more views than the website does.
+
+[If you can, add a real comparison from a client: "One client's profile had X views last month. Their homepage had Y."]
+
+Most owners set it up once and forget it. Here's what moves it:
+
+→ Your business name, address and phone number match your website exactly, down to the spelling.
+→ Pick the most specific category there is. Not "Contractor" if "Roofing contractor" exists.
+→ Ask every happy customer for a review, and reply to every review, good or bad.
+→ Add real photos: your shop, your team, your work. Not stock images.
+→ Link the profile to the matching service page on your site, not just the homepage.
+
+Your website still matters. It's where they decide. The profile is how they find you.
+
+---
+
+## Post 5: You might not need a new website
 
 [MY TAKE: check you agree before posting]
 
-Most brands that ask us for a redesign don't need one.
+A lot of people who ask us for a new website don't need one.
 
-They need three pages fixed.
+They need four things fixed on the one they have.
 
-On most Shopify stores, revenue runs through the same short path: collection page → product page → cart.
+A new site costs money and weeks, and it resets whatever Google already knows about you. Sometimes it's the right call. Often it isn't.
 
-A full redesign rebuilds 40 templates to improve those three. It takes months. And it changes everything at once, so when sales move you can't tell why.
+Before rebuilding, check these:
 
-What we usually suggest first:
+1. Does the contact form actually reach your inbox? (Test it yourself.)
+2. Does the homepage say what you do and where, without scrolling?
+3. Does it load in under three seconds on a phone? (PageSpeed Insights will tell you, free.)
+4. Is there one clear thing to do on every page: call, book, or enquire?
 
-→ Watch 20 recordings of real shoppers on your product page (Microsoft Clarity is free).
-→ Write down every place they hesitate, scroll back, or leave.
-→ Fix the top three. Ship. Measure for two weeks.
+If you fix those and it still doesn't bring in work, then yes, it might be time for a rebuild.
 
-[Real example: a change on one page and what it did, e.g. "Moving reviews above the fold on one brand's product page lifted add-to-cart by X%."]
+[Optional real example: "We told a [type of business] owner this in [month]. Four fixes, two weeks. Enquiries went from X to Y a month."]
 
-A redesign makes sense when the brand itself has changed, or the theme can't do what you need anymore.
-
-"It feels dated" is a reason to test. Not a reason to rebuild.
+The honest answer isn't always the profitable one. But it's the one that gets you a client for the next five years.
 
 ---
 
-## Post 5: Your speed score is measured on someone else's phone
+## Bonus: About section rewrite
 
-The speed score you check on your laptop isn't the one Google uses.
+Your current About says "dedication", "empowering", "innovative" and "elevate". Every agency says those words, so readers skip them. Here's a version that says what you actually do, for whom, with proof. Fill in the brackets.
 
-Google measures your store on your real visitors' devices. Then it judges you on the slower end of them.
-
-Here's how: Google collects load times from real Chrome users and looks at the 75th percentile. That's roughly the visitor on a three-year-old Android phone on patchy 4G.
-
-The number that matters most is LCP: how long until the biggest thing on screen appears. On a Shopify store, that's almost always your hero image or first product photo.
-
-Google wants it under 2.5 seconds.
-
-The common reasons it's slow are fixable in an afternoon:
-
-→ The hero image is lazy-loaded. It shouldn't be. Lazy loading is for images further down the page.
-→ It's a 4000px photo shown at 800px. Shopify can serve the right size if your theme asks for it.
-→ A slider loads five big images before showing one.
-
-To see your real number, put your URL into PageSpeed Insights and read the top section, "Discover what your real users are experiencing". Ignore the big score circle underneath. That's a lab test.
+> I run BlazeThink, a [X]-person team that builds and fixes WordPress websites for small businesses.
+>
+> Most of our clients come to us with the same problem: they have a website, and it isn't bringing in work. Sometimes the site needs rebuilding. More often it needs the contact form fixed, the homepage rewritten so people understand it in five seconds, and the Google side set up properly.
+>
+> Since [year] we've built and looked after [X]+ websites for [clinics, shops, consultants, trades: pick your real ones] in [countries/cities].
+>
+> What we do: WordPress design and development, SEO, local search (Google Business Profile), and website care, so updates, backups and security aren't your job.
+>
+> Not sure if your site is the problem? Message me and I'll tell you honestly, even if the answer is "you don't need us".
 
 ---
 
 ## Notes for posting
 
-- The first two lines are the whole hook: LinkedIn cuts the post at "…see more". Each post above is built so line 1 makes you want line 2.
-- Put any link (your site, a booking page) in the first comment, not the post.
-- Post 4 is opinion. Post it only if it's what you believe and do.
-- Posts 1 and 4 need one real number from your own work. That number will do more than anything else in the post.
+- LinkedIn cuts posts at "…see more" after about two lines. Each post is built so line 1 makes you want line 2. Don't add a greeting before it.
+- Put links (your site, a booking page) in the first comment, not in the post.
+- Posts 1 and 5 get much stronger with one real story from your clients. Even "a dental clinic in [city]" is enough. No name needed.
+- One post a week, same day, beats five in one week and then silence.
