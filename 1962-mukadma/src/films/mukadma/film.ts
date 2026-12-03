@@ -151,13 +151,18 @@ function shots(): Shot[] {
       f.showText('lost', ab(s(9) - 0.1, s(9) + 0.3, t), COURT.clone().add(V(0, 2.6, -2.2)), 1);
     },
   });
+  const cam1b = push(s(13), s(27), COURT.clone().add(V(-3.2, 4.2, 4.2)), COURT.clone().add(V(-1.0, 3.4, 5.6)), COURT.clone().add(V(0, 1.2, -0.5)), COURT.clone().add(V(0, 1.6, -0.5)), 48, 50);
+  // round 4: "60 साल बाद भी" hangs in the world 6 m in front of where the lens is on "60", a little above its line
+  const c14 = cam1b(s(14));
+  const YEARS_AT = c14.pos.clone().add(c14.tgt.clone().sub(c14.pos).normalize().multiplyScalar(6)).add(V(0.4, 0.9, 0));
   S.push({
     id: '1b who is responsible: over the docks',
     a: s(13), b: s(27), look: COURT_L, hand: 0.6,
-    cam: push(s(13), s(27), COURT.clone().add(V(-3.2, 4.2, 4.2)), COURT.clone().add(V(-1.0, 3.4, 5.6)), COURT.clone().add(V(0, 1.2, -0.5)), COURT.clone().add(V(0, 1.6, -0.5)), 48, 50),
+    cam: cam1b,
     act: (t, f) => {
-      f.docks([0.12, 0.12, 0.12]);
-      f.court.judge = 0.5;
+      f.docks([0.3, 0.3, 0.3]); // round 4: 0.12 left the hook's second shot near black
+      f.court.judge = 0.6;
+      f.showText('years', ab(s(14) - 0.15, s(14) + 0.25, t) * (1 - ab(s(24) - 0.5, s(24) - 0.2, t)), YEARS_AT, 0.85 * easeOutBack(ab(s(14) - 0.15, s(14) + 0.45, t)));
       f.showText('who', ab(s(24) - 0.2, s(24) + 0.3, t), COURT.clone().add(V(0, 3.6, -1.5)), easeOutBack(ab(s(24) - 0.2, s(24) + 0.5, t)));
     },
   });
@@ -182,7 +187,7 @@ function shots(): Shot[] {
     id: '2b Brig. J.P. Dalvi: low on the crest',
     a: s(54), b: s(63), look: RIDGE_L, hand: 0.4,
     cam: push(s(54), s(63), SILHOUETTE.clone().add(V(-2.6, 2.4, 3.6)), SILHOUETTE.clone().add(V(-2.0, 2.6, 2.9)), SILHOUETTE.clone().add(V(0, 3.9, 0)), SILHOUETTE.clone().add(V(0, 4.0, 0)), 42, 40),
-    act: (t, f) => f.showText('dalvi', ab(s(54), s(54) + 0.4, t), SILHOUETTE.clone().add(V(-0.5, 5.3, 0.4)), easeOutBack(ab(s(54), s(54) + 0.6, t))),
+    act: (t, f) => f.showText('dalvi', ab(s(54), s(54) + 0.4, t), SILHOUETTE.clone().add(V(-0.3, 5.0, 0.6)), easeOutBack(ab(s(54), s(54) + 0.6, t))),
   });
   S.push({
     id: '2c the book: tilt up to its name',
@@ -527,18 +532,19 @@ export class Film {
     this.world = buildWorld(sc);
     (globalThis as { __wire?: unknown }).__wire = this.world.wire.userData.curve;
     // floating words (in the world, lit by it): the hook's numbers, the questions, the verdicts
-    const T: [string, string, number, string][] = [
+    const T: [string, string, number, string, string[]?][] = [
       ['hook1962', '1962', 1.3, '#fff2dc'],
       ['hook32', '32 दिन', 0.7, '#ffcf8a'],
       ['lost', 'युद्ध हार गया', 0.55, '#ffb4a4'],
       ['who', 'ज़िम्मेदार कौन?', 0.6, '#fff2dc'],
-      ['dalvi', 'ब्रिगेडियर जे.पी. दलवी', 0.42, '#fff2dc'],
+      ['years', '60 साल बाद भी', 0.55, '#ffcf8a'], // round 4: 6-10 s of the hook had nothing to read
+      ['dalvi', 'ब्रिगेडियर जे.पी. दलवी', 0.72, '#fff2dc', ['ब्रिगेडियर', 'जे.पी. दलवी']], // round 4: two lines, it was cut off
       ['notready', 'सेना तैयार नहीं', 0.4, '#ffd2c8'],
       ['resigned', 'इस्तीफ़ा', 0.45, '#ffd2c8'],
       ['system', 'पूरी व्यवस्था', 0.42, '#fff2dc'],
     ];
-    for (const [k, txt, h, c] of T) {
-      const m = label(txt, { h, color: c, stroke: '#120c0a', emissive: 0.9 });
+    for (const [k, txt, h, c, lines] of T) {
+      const m = label(txt, { h, color: c, stroke: '#120c0a', emissive: 0.9, lines });
       (m.material as THREE.MeshStandardMaterial).transparent = true;
       m.castShadow = false;
       m.visible = false;

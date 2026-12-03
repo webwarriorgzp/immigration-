@@ -403,10 +403,11 @@ export function buildWorld(scene: THREE.Scene): World {
   const sil = mesh(new THREE.PlaneGeometry(0.9, 1.8), new THREE.MeshBasicMaterial({ map: silTex, transparent: true, alphaTest: 0.5 }), root, SILHOUETTE.x, 0, SILHOUETTE.z, false);
   sil.position.y = 2.95 + 0.9;
   // the book's name, high over the ridge
-  const t1 = label('HIMALAYAN BLUNDER', { h: 1.5, color: '#fff4e0', stroke: '#1a1210', emissive: 1.2 });
-  t1.position.copy(RIDGE).add(V(0, 9.8, -14));
-  const t2 = label('हिमालय की भूल', { h: 1.1, color: '#ffd28a', stroke: '#1a1210', emissive: 1.0 });
-  t2.position.copy(RIDGE).add(V(0, 8.3, -14));
+  // round 4: two lines (on one line it ran off both sides of the portrait frame)
+  const t1 = label('HIMALAYAN BLUNDER', { h: 2.6, color: '#fff4e0', stroke: '#1a1210', emissive: 1.2, lines: ['HIMALAYAN', 'BLUNDER'] });
+  t1.position.copy(RIDGE).add(V(0, 10.6, -14));
+  const t2 = label('हिमालय की भूल', { h: 1.0, color: '#ffd28a', stroke: '#1a1210', emissive: 1.0 });
+  t2.position.copy(RIDGE).add(V(0, 8.55, -14));
   for (const t of [t1, t2]) {
     (t.material as THREE.MeshStandardMaterial).opacity = 0;
     (t.material as THREE.MeshStandardMaterial).transparent = true;
