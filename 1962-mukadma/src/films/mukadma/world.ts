@@ -318,13 +318,18 @@ export function buildWorld(scene: THREE.Scene): World {
   ];
   const options = opts.map(([k, t], i) => {
     const g = new THREE.Group();
-    const card = label(`${k}   ${t}`, { h: 0.42, color: '#fff6e6', bg: '#1b1412', pad: 50, emissive: 0.85 }); // round 1: unlit cards read as black
+    // round 2: the text keeps its own proportions (a forced width stretched it and pushed "सिस्टम" off the card);
+    // a fixed dark backing gives the four cards one size
+    const card = label(`${k}   ${t}`, { h: 0.36, color: '#fff6e6', pad: 20, emissive: 0.85 }); // round 1: unlit cards read as black
     const w = 2.6;
-    card.scale.x = w / (card.userData.w as number);
+    card.scale.setScalar(Math.min(1, (w - 0.3) / (card.userData.w as number)));
+    card.position.z = 0.008;
     g.add(card);
-    const edge = box(w + 0.06, 0.48, 0.02, std('#c9a35a', 0.4, 0.4), g, 0, 0, -0.012);
+    const back = box(w, 0.44, 0.01, std('#1b1412', 0.9), g, 0, 0, 0);
+    back.castShadow = false;
+    const edge = box(w + 0.06, 0.5, 0.02, std('#c9a35a', 0.4, 0.4), g, 0, 0, -0.012);
     edge.castShadow = false;
-    g.position.copy(COURT).add(V(0, 3.4 - i * 0.62, -2.4));
+    g.position.copy(COURT).add(V(0, 3.85 - i * 0.58, -2.4)); // round 2: up, so card D clears the dock's posts
     g.visible = false;
     root.add(g);
     return g;

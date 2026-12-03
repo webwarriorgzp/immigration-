@@ -266,7 +266,7 @@ function shots(): Shot[] {
   S.push({
     id: '4d the budget elsewhere, the old rifles: low across the pawns',
     a: s(148), b: s(167), look: CHESS_L, hand: 0.5, aperture: 2.2,
-    cam: push(s(148), s(167), BOARD.clone().add(V(-1.7, 0.25, 1.6)), BOARD.clone().add(V(-0.8, 0.2, 1.3)), BOARD.clone().add(V(0.4, 0.15, -0.2)), BOARD.clone().add(V(0.5, 0.15, -0.4)), 36, 32),
+    cam: push(s(148), s(167), BOARD.clone().add(V(-1.5, 0.95, 2.5)), BOARD.clone().add(V(-0.9, 0.72, 2.05)), BOARD.clone().add(V(0.2, 0.1, 0.4)), BOARD.clone().add(V(0.4, 0.1, 0.1)), 36, 32),
     act: (t, f) => f.hand(t, [{ t0: s(131), piece: -1 }, { t0: s(136), piece: 0 }, { t0: s(140) + 0.4, piece: 1 }, { t0: s(144), piece: 3 }, { t0: s(152), piece: 2 }]),
   });
   joinAt(S, '4c', s(148), 1.1);
@@ -796,7 +796,7 @@ export class Film {
     (w.judgeCone.material as THREE.ShaderMaterial).uniforms.uI.value = 0;
     w.mapLamp.intensity = 22 * look.mapLamp; // round 1: 140 blew the map out to white
     w.chessLamp.intensity = 9 * look.chessLamp; // round 1: 70 blew the board out
-    w.wardLight.intensity = 16 * look.ward;
+    w.wardLight.intensity = 6 * look.ward; // round 2: 16 blew out the phone and the pillow
     w.lampLight.intensity = 9 * look.desk;
     w.snow.points.visible = look.snow > 0;
     w.snow.mat.uniforms.uAmount.value = look.snow;

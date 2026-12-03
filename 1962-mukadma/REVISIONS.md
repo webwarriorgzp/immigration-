@@ -8,8 +8,9 @@ it's on a machine with a GPU.
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | first build | all 10 scenes, 28 shots, locked to the scratch voice's word times | – | 5 | 5 | 6 | 6 | 2 | 7 |
 | 1 | map and chess lamps blown out to white; three-dock wide only fit one dock; the knot hid the four choices; the "आगे बढ़ो" close-up cropped; the choice cards unlit | lamps 140→22 and 70→9; dock wides pulled back from 7 m to 13-15 m; threads cleared before the choices; 6c fov 30→40-52 and a smaller label; cards emissive | seen on stills at 12.8, 36, 44, 54, 58, 109, 122, 132, 150, 179.5 s | 6 | 5 | 6 | 6 | 2 | 7 |
+| 2 | first full render (v1) seen in motion: 4d's low camera flew into the chess pieces (8 s of near-black frames); the choice cards' text stretched sideways and "सिस्टम" ran off its card, card D hidden by the dock posts; the ward light blew out the phone and pillow | 4d camera moved outside the board and up, looking down across the pawns; cards keep the text's own proportions on a fixed backing and sit 0.45 m higher; ward light 16→6 | v1 contact sheet every 4 s; stills at 64.7, 67.7, 70.7, 84, 87.7, 180.7 s | 7 | 6 | 6 | 6 | 3 | 7 |
 
-Scores are Claude's, by eye, with no reference to compare against yet. Sound is 2: a robotic scratch voice, no music, no effects.
+Scores are Claude's, by eye, with no reference to compare against yet. Sound was 2 (a robotic scratch voice, nothing else); 3 from round 2, with the placeholder score (temp_score.py: drone, pulse, hits, the radio and the phone) ducked under the voice.
 
 ## For you to judge
 - **Length:** the scratch voice runs 3:01 at about 143 words a minute. YouTube Shorts allow up to 3:00, and a human
