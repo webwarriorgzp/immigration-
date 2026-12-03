@@ -186,8 +186,8 @@ function shots(): Shot[] {
   S.push({
     id: '2b Brig. J.P. Dalvi: low on the crest',
     a: s(54), b: s(63), look: RIDGE_L, hand: 0.4,
-    cam: push(s(54), s(63), SILHOUETTE.clone().add(V(-2.6, 2.4, 3.6)), SILHOUETTE.clone().add(V(-2.0, 2.6, 2.9)), SILHOUETTE.clone().add(V(0, 3.9, 0)), SILHOUETTE.clone().add(V(0, 4.0, 0)), 42, 40),
-    act: (t, f) => f.showText('dalvi', ab(s(54), s(54) + 0.4, t), SILHOUETTE.clone().add(V(-0.3, 5.0, 0.6)), easeOutBack(ab(s(54), s(54) + 0.6, t))),
+    cam: push(s(54), s(63), SILHOUETTE.clone().add(V(-2.6, 2.4, 3.6)), SILHOUETTE.clone().add(V(-2.0, 2.6, 2.9)), SILHOUETTE.clone().add(V(0, 4.0, 0)), SILHOUETTE.clone().add(V(0, 4.45, 0)), 42, 40), // round 7: tilts up as it pushes, the name stayed put and left the top
+    act: (t, f) => f.showText('dalvi', ab(s(54), s(54) + 0.4, t), SILHOUETTE.clone().add(V(-0.3, 4.8, 0.6)), easeOutBack(ab(s(54), s(54) + 0.6, t))),
   });
   S.push({
     id: '2c the book: tilt up to its name',
