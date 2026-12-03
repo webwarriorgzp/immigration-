@@ -144,7 +144,7 @@ function shots(): Shot[] {
     a: 0, b: s(13), look: COURT_L, hand: 0.5,
     cam: push(0, s(13), COURT.clone().add(V(0.4, 1.1, 7.5)), COURT.clone().add(V(0.1, 1.4, 4.6)), COURT.clone().add(V(0, 2.6, -2)), COURT.clone().add(V(0, 2.4, -2.4)), 50, 46),
     act: (t, f) => {
-      f.docks([0.0, 0.0, 0.0]);
+      f.docks([0.0, 0.0, 0.0], [0, 0, 0], false); // round 9: the unlit "मेनन" plate peeked out under the captions for 6 s
       f.court.judge = 0.35;
       f.showText('hook1962', ab(0.1, 0.5, t) * (1 - ab(s(9) - 0.3, s(9), t)), COURT.clone().add(V(0, 3.0, -2.2)), easeOutBack(ab(0, 0.6, t)));
       f.showText('hook32', ab(s(3) - 0.2, s(3) + 0.2, t) * (1 - ab(s(9) - 0.3, s(9), t)), COURT.clone().add(V(0, 2.1, -2.2)), easeOutBack(ab(s(3) - 0.2, s(3) + 0.4, t)));
@@ -535,9 +535,9 @@ export class Film {
     (globalThis as { __wire?: unknown }).__wire = this.world.wire.userData.curve;
     // floating words (in the world, lit by it): the hook's numbers, the questions, the verdicts
     const T: [string, string, number, string, string[]?][] = [
-      ['hook1962', '1962', 1.3, '#fff2dc'],
+      ['hook1962', '1962', 1.8, '#fff2dc'], // round 9: 1.3 left the first frame mostly black
       ['hook32', '32 दिन', 0.7, '#ffcf8a'],
-      ['lost', 'युद्ध हार गया', 0.55, '#ffb4a4'],
+      ['lost', 'युद्ध हार गया', 0.72, '#ffb4a4'], // round 9: to sit with the bigger 1962
       ['who', 'ज़िम्मेदार कौन?', 0.6, '#fff2dc'],
       ['years', '60 साल बाद भी', 0.55, '#ffcf8a'], // round 4: 6-10 s of the hook had nothing to read
       ['dalvi', 'ब्रिगेडियर जे.पी. दलवी', 0.72, '#fff2dc', ['ब्रिगेडियर', 'जे.पी. दलवी']], // round 4: two lines, it was cut off
@@ -560,9 +560,10 @@ export class Film {
 
   // ---------------- what the shots move
   /** the dock spots (0..1 each); plate glow per dock */
-  docks(k: [number, number, number], glow: [number, number, number] = [0, 0, 0]) {
+  docks(k: [number, number, number], glow: [number, number, number] = [0, 0, 0], plates = true) {
     const w = this.world;
     k.forEach((v, i) => {
+      w.plates[i].visible = plates;
       w.spots[i].intensity = 90 * v;
       (w.cones[i].material as THREE.ShaderMaterial).uniforms.uI.value = v;
       w.plates[i].emissiveIntensity = 0.05 + 0.5 * glow[i];
