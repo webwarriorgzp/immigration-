@@ -676,7 +676,15 @@ export class Film {
     h.rotation.z = on * Math.sin(t * 47) * 0.05;
   }
   valley(blue: number, red: number) {
-    const { blue: B, red: R } = this.world.valleyMarks;
+    const { blue: B, red: R, labels: L } = this.world.valleyMarks;
+    // round 6: the river's name is there from the start; "भारतीय सैनिक" comes with the blue pins, "चीनी सेना" with the red
+    [1, smoothstep(0, 0.4, blue), smoothstep(0, 0.25, red)].forEach((a, i) => {
+      L[i].visible = a > 0.01;
+      L[i].scale.setScalar(Math.max(0.001, 0.85 + 0.15 * a));
+      const m = L[i].material as THREE.Material;
+      m.transparent = true;
+      m.opacity = a;
+    });
     B.forEach((p, i) => {
       const a = clamp01(blue * B.length - i);
       p.visible = a > 0;

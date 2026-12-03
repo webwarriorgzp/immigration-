@@ -175,7 +175,7 @@ export interface World {
   pawnsUp: THREE.Object3D[]; // the pawns it puts forward
   wire: THREE.Mesh; // scene 5: the phone line, drawn along (drawRange)
   handset: THREE.Object3D;
-  valleyMarks: { blue: THREE.Object3D[]; red: THREE.Object3D[] };
+  valleyMarks: { blue: THREE.Object3D[]; red: THREE.Object3D[]; labels: THREE.Mesh[] };
   rings: THREE.Mesh[]; // scene 6: the radio's sound rings
   order: THREE.Mesh; // "आगे बढ़ो" over the radio
   stamp: THREE.Group;
@@ -507,8 +507,8 @@ export function buildWorld(scene: THREE.Scene): World {
     map.add(m);
     mapLabels[k] = m;
   };
-  ml('india', 'भारत', 0.5, 4.2, 0.5);
-  ml('china', 'चीन', 0.5, -3.8, 0.5);
+  ml('india', 'भारत', -0.85, 2.3, 0.55); // round 6: off the centre line, where it sat on the captions
+  ml('china', 'चीन', 0.5, -3.8, 0.8); // round 6: it read as a speck
   ml('assam', 'असम के मैदान', 0.7, 2.95, 0.5); // round 3: clear of the captions and the right edge
   ml('forward', 'फ़ॉरवर्ड पॉलिसी · 1961', 0, 1.5, 0.42, '#bcd4ff');
   // round 3: the dates float above the flag tops, twice the size (from 9-11 m up they were unreadable, and the red flags covered them)
@@ -774,11 +774,13 @@ export function buildWorld(scene: THREE.Scene): World {
     valley.add(p);
     red.push(p);
   }
+  const vLabels: THREE.Mesh[] = [];
   for (const [t, x, y, c, h] of [['नामका चू', 0, 1.45, '#bcd8ff', 0.36], ['भारतीय सैनिक · नीचे', 0, 2.15, '#bcd4ff', 0.42], ['चीनी सेना · ऊपर', 0, 5.3, '#ffc4bc', 0.42]] as [string, number, number, string, number][]) {
     const l = label(t, { h, color: c, stroke: '#120c0a', emissive: 0.6 });
     l.position.set(x, y, 0.3);
     l.castShadow = false;
     valley.add(l);
+    vLabels.push(l); // round 6: shown with their pins, not before (the film's valley() fades them)
   }
   // the radio in front, and its rings
   const radio = new THREE.Group();
@@ -896,7 +898,7 @@ export function buildWorld(scene: THREE.Scene): World {
 
   return {
     spots, cones, plates, judgeSpot, judgeCone, threads, knot, options, title: [t1, t2], blueFlags, redFlags, spread, mapLabels,
-    hand, pieces, pawnsUp, wire, handset, valleyMarks: { blue, red }, rings, order, stamp, stampMark, file, safeDoor, safeDial,
+    hand, pieces, pawnsUp, wire, handset, valleyMarks: { blue, red, labels: vLabels }, rings, order, stamp, stampMark, file, safeDoor, safeDial,
     snow, motes, lampLight, safeLight, wardLight, mapLamp, chessLamp,
   };
 }
