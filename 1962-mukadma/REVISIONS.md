@@ -1,0 +1,20 @@
+# REVISIONS: 1962: मुक़दमा
+
+Renders: half size (540x960), quality 0. This cloud machine has no GPU, so frames are drawn with software WebGL
+(about 0.8 s a frame at half size; full size with motion blur would take hours per pass). Measure at full size once
+it's on a machine with a GPU.
+
+| Round | Gap | Fix | Before → after | Look | Motion | Pace | Captions | Sound | Story |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | first build | all 10 scenes, 28 shots, locked to the scratch voice's word times | – | 5 | 5 | 6 | 6 | 2 | 7 |
+| 1 | map and chess lamps blown out to white; three-dock wide only fit one dock; the knot hid the four choices; the "आगे बढ़ो" close-up cropped; the choice cards unlit | lamps 140→22 and 70→9; dock wides pulled back from 7 m to 13-15 m; threads cleared before the choices; 6c fov 30→40-52 and a smaller label; cards emissive | seen on stills at 12.8, 36, 44, 54, 58, 109, 122, 132, 150, 179.5 s | 6 | 5 | 6 | 6 | 2 | 7 |
+
+Scores are Claude's, by eye, with no reference to compare against yet. Sound is 2: a robotic scratch voice, no music, no effects.
+
+## For you to judge
+- **Length:** the scratch voice runs 3:01 at about 143 words a minute. YouTube Shorts allow up to 3:00, and a human
+  narrator reading at a natural pace will take 3:20 to 4:00. Either trim about 15 to 25% of the script, or post it as a regular video.
+- **The voice:** your own recording (recommended, free), or ElevenLabs Hindi (multilingual v2, about 450 to 650
+  credits). Nothing has been spent.
+- **Music and effects:** none yet. ElevenLabs music costs about 1,000 credits a minute, or bring a track you have the rights to.
+- **Facts to check before posting** (see FACTCHECK.md).
