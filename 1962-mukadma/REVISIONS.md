@@ -17,7 +17,7 @@ Scores are Claude's, by eye, with no reference to compare against yet. Sound was
 
 ## For you to judge
 - **Length:** the scratch voice runs 3:01 at about 143 words a minute. YouTube Shorts allow up to 3:00, and a human
-  narrator reading at a natural pace will take 3:20 to 4:00. Either trim about 15 to 25% of the script, or post it as a regular video.
+  narrator at a documentary pace will take about 3:00 to 3:25. Either trim the script (LENGTH.md has an optional cut of about 35 words, not applied), or post it as a regular video.
 - **The voice:** your own recording (recommended, free), or ElevenLabs Hindi (multilingual v2, about 450 to 650
   credits). Nothing has been spent.
 - **Music and effects:** none yet. ElevenLabs music costs about 1,000 credits a minute, or bring a track you have the rights to.
