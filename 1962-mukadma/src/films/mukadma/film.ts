@@ -323,11 +323,10 @@ function shots(): Shot[] {
   });
 
   // ===================================================== SCENE 6: the witness speaks: Namka Chu (93.9 .. 109.2 s)
-  const VC = VALLEY.clone().add(V(0, 2.4, 0));
   S.push({
     id: '6a the valley in section: ours low by the river, theirs above',
     a: s(222), b: s(242), look: VALLEY_L, dissolve: true, hand: 0.4,
-    cam: push(s(222), s(242), VC.clone().add(V(0, 1.2, 15)), VC.clone().add(V(0.3, 0.6, 11.2)), VC.clone().add(V(0, 0.4, -2)), VC.clone().add(V(0, 0.2, -2)), 48, 50),
+    cam: push(s(222), s(242), VALLEY.clone().add(V(0, 3.0, 13.5)), VALLEY.clone().add(V(0.2, 2.7, 11.2)), VALLEY.clone().add(V(0, 2.4, -2)), VALLEY.clone().add(V(0, 2.3, -2)), 48, 48), // round 3: framed so the floor sits above the captions
     act: (t, f) => f.valley(ab(s(234), s(238), t), ab(s(240), s(241) + 0.3, t)),
   });
   S.push({
@@ -678,7 +677,7 @@ export class Film {
       p.scale.setScalar(Math.max(0.001, easeOutBack(a)));
     });
     R.forEach((p, i) => {
-      const a = clamp01(red * R.length * 0.7 - i * 0.7 + 0.7);
+      const a = clamp01(red * R.length - i * 0.9); // round 3: the old form showed pin 0 at red = 0
       p.visible = a > 0;
       p.scale.setScalar(Math.max(0.001, easeOutBack(a)));
     });

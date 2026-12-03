@@ -102,6 +102,16 @@ export function label(
   });
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
   m.userData.w = w;
+  if (!o.bg) {
+    // round 3: the ink pass drew the whole transparent plane as a rectangle around every label; only the letters now
+    m.userData.normalMaterial = new THREE.ShaderMaterial({
+      uniforms: { map: { value: tex } },
+      vertexShader: /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: /* glsl */ `uniform sampler2D map; varying vec2 vUv;
+        void main(){ if (texture2D(map, vUv).a < 0.1) discard; gl_FragColor = vec4(0.5, 0.5, 1.0, 1.0); }`,
+      side: THREE.DoubleSide,
+    });
+  }
   return m;
 }
 
@@ -487,21 +497,22 @@ export function buildWorld(scene: THREE.Scene): World {
   }
   for (const f of [...blueFlags, ...redFlags]) f.scale.setScalar(1.25);
   const mapLabels: Record<string, THREE.Mesh> = {};
-  const ml = (k: string, text: string, x: number, z: number, h = 0.32, color = '#fff6e6') => {
-    const m = label(text, { h, color, stroke: '#140e0c', emissive: 0.6 });
+  const ml = (k: string, text: string, x: number, z: number, h = 0.32, color = '#fff6e6', lift = 0.35, emissive = 0.6) => {
+    const m = label(text, { h, color, stroke: '#140e0c', emissive });
     m.rotation.x = -Math.PI / 2.6;
-    m.position.set(x, MAP_TOP + mapH(x, z) + 0.35, z);
+    m.position.set(x, MAP_TOP + mapH(x, z) + lift, z);
     m.visible = false;
     map.add(m);
     mapLabels[k] = m;
   };
   ml('india', 'भारत', 0.5, 4.2, 0.5);
   ml('china', 'चीन', 0.5, -3.8, 0.5);
-  ml('assam', 'असम के मैदान', 2.2, 3.9, 0.34);
-  ml('forward', 'फ़ॉरवर्ड पॉलिसी · 1961', 0, 1.5, 0.3, '#bcd4ff');
-  ml('oct', '20 अक्टूबर 1962', 0, -1.2, 0.38, '#ffd2c8');
-  ml('stop', 'युद्धविराम · 21 नवंबर', 0, 2.2, 0.36, '#ffffff');
-  ml('namka', 'नामका चू', -3.4, 0.6, 0.26, '#ffe2b0');
+  ml('assam', 'असम के मैदान', 0.7, 2.95, 0.5); // round 3: clear of the captions and the right edge
+  ml('forward', 'फ़ॉरवर्ड पॉलिसी · 1961', 0, 1.5, 0.42, '#bcd4ff');
+  // round 3: the dates float above the flag tops, twice the size (from 9-11 m up they were unreadable, and the red flags covered them)
+  ml('oct', '20 अक्टूबर 1962', 0, -1.2, 0.8, '#ffd2c8', 1.7);
+  ml('stop', 'युद्धविराम · 21 नवंबर', 0, 2.2, 0.72, '#fff0e0', 1.5, 0.15);
+  ml('namka', 'नामका चू', -3.4, 0.6, 0.32, '#ffe2b0');
   const mapLamp = new THREE.SpotLight('#ffe6c0', 0, 20, 0.62, 0.7, 1.2);
   mapLamp.position.copy(MAP).add(V(0, 9, 3));
   mapLamp.target.position.copy(MAP).add(V(0, MAP_TOP, 0));
@@ -704,8 +715,9 @@ export function buildWorld(scene: THREE.Scene): World {
   box(40, 0.1, 40, std('#0e1014', 0.95), valley, 0, -0.06, 0);
   // the section: a valley profile extruded 5 m deep, river at the bottom, ridges both sides
   const prof = new THREE.Shape();
-  const X0 = -5.5, X1 = 5.5;
-  const ph = (x: number) => 0.6 + Math.pow(Math.abs(x) / 5.5, 1.6) * 5.2 + 0.25 * noise1(x * 1.3, 12);
+  // round 3: narrow and tall for the portrait frame (at 11 m wide the ridges, and the red pins on them, were off screen)
+  const X0 = -2.6, X1 = 2.6;
+  const ph = (x: number) => 0.5 + Math.pow(Math.abs(x) / 2.6, 1.5) * 6.0 + 0.15 * noise1(x * 2.2, 12);
   prof.moveTo(X0, 0);
   for (let x = X0; x <= X1 + 1e-6; x += 0.1) prof.lineTo(x, ph(x));
   prof.lineTo(X1, 0);
@@ -734,7 +746,7 @@ export function buildWorld(scene: THREE.Scene): World {
   vm.castShadow = true;
   // a snow skin on top: the side material (index 1) of the extrusion is the top surface; caps take the strata
   // the river: a strip at the bottom of the valley
-  box(0.9, 0.06, 5.02, std('#3a78c8', 0.2, 0, { emissive: '#1a4a8a', emissiveIntensity: 0.4 }), valley, 0, ph(0) + 0.03, -2.5);
+  box(0.5, 0.06, 5.02, std('#3a78c8', 0.2, 0, { emissive: '#1a4a8a', emissiveIntensity: 0.4 }), valley, 0, ph(0) + 0.03, -2.5);
   const blue: THREE.Object3D[] = [];
   const red: THREE.Object3D[] = [];
   const pin = (color: string) => {
@@ -744,7 +756,7 @@ export function buildWorld(scene: THREE.Scene): World {
     return g;
   };
   for (let i = 0; i < 6; i++) {
-    const x = -0.9 + (i % 3) * 0.6 + (i > 2 ? 0.3 : 0);
+    const x = -0.36 + (i % 3) * 0.28 + (i > 2 ? 0.14 : 0);
     const p = pin(INDIA);
     p.position.set(x, ph(x) + 0.02, 0.15 - (i > 2 ? 0.5 : 0) + 0.01);
     p.visible = false;
@@ -753,15 +765,15 @@ export function buildWorld(scene: THREE.Scene): World {
   }
   for (let i = 0; i < 10; i++) {
     const side = i % 2 ? 1 : -1;
-    const x = side * (3.6 + (i % 4) * 0.45);
+    const x = side * (1.75 + (i % 4) * 0.22);
     const p = pin(CHINA);
     p.position.set(x, ph(x) + 0.02, 0.15 - Math.floor(i / 4) * 0.45);
     p.visible = false;
     valley.add(p);
     red.push(p);
   }
-  for (const [t, x, y, c] of [['नामका चू', 0, 0.2, '#bcd8ff'], ['भारतीय सैनिक · नीचे', 0, 1.7, '#bcd4ff'], ['चीनी सेना · ऊपर', -3.7, 6.3, '#ffc4bc']] as [string, number, number, string][]) {
-    const l = label(t, { h: 0.34, color: c, stroke: '#120c0a', emissive: 0.5 });
+  for (const [t, x, y, c, h] of [['नामका चू', 0, 1.45, '#bcd8ff', 0.36], ['भारतीय सैनिक · नीचे', 0, 2.15, '#bcd4ff', 0.42], ['चीनी सेना · ऊपर', 0, 5.3, '#ffc4bc', 0.42]] as [string, number, number, string, number][]) {
+    const l = label(t, { h, color: c, stroke: '#120c0a', emissive: 0.6 });
     l.position.set(x, y, 0.3);
     l.castShadow = false;
     valley.add(l);
