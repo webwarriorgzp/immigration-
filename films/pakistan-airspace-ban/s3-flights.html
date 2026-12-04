@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="shared.css">
+<style>
+#k{left:120px;top:120px} #n{left:120px;top:180px;font-size:150px} #n small{display:block;width:1000px;font-size:52px;font-weight:600;color:var(--dim);letter-spacing:0;margin-top:14px}
+#dots{left:120px;top:510px;width:860px;display:grid;grid-template-columns:repeat(15,1fr);gap:8px}
+.d{font-size:34px;line-height:1;opacity:.18;font-family:"Noto Color Emoji"}
+#pie{left:1220px;top:300px;width:520px;height:520px;border-radius:50%}
+#pl{left:1160px;top:860px;width:640px;text-align:center;font-size:44px;font-weight:800}
+#pl b{color:var(--loss)}
+</style></head><body><div class="grid"></div><div id="root" class="abs" style="inset:0">
+<div id="k" class="abs kicker">Shut out every day</div>
+<div id="n" class="abs h"><span id="num">0</span><small>Indian flights a day blocked from Pakistan's skies</small></div>
+<div id="dots" class="abs"></div>
+<div id="pie" class="abs"></div>
+<div id="pl" class="abs"><b>≈20%</b> of Pakistan's paying transit traffic, gone</div>
+</div>
+<script type="module">
+import {rise,ramp,ease,fadeOut,fontsReady} from "./shared.js";
+const $=id=>document.getElementById(id), D=11;
+const box=$("dots"); for(let i=0;i<150;i++){const e=document.createElement("div");e.className="d";e.textContent="✈";box.appendChild(e);}
+const ds=[...box.children];
+window.film={duration:D,ready:fontsReady(),frame(t){
+  rise($("k"),t,.2); rise($("n"),t,.4);
+  const a=ease(ramp(t,1.5,2.4)), b=ease(ramp(t,3.0,3.6));
+  const lit=Math.round(a*100+b*50);
+  $("num").textContent= b>0.01 ? "100–150" : String(lit);
+  const blocked=ease(ramp(t,4.4,5.0));
+  ds.forEach((e,i)=>{const on=i<lit;
+    e.style.opacity=on?1-blocked*.2:.15; e.style.filter=on?`grayscale(${blocked}) sepia(${blocked}) saturate(${1+blocked*6}) hue-rotate(${-50*blocked}deg)`:"grayscale(1)";
+    e.style.color=on?(blocked>.5?"var(--loss)":"var(--in)"):"var(--dim)";});
+  const p=ease(ramp(t,5.6,6.8)); rise($("pie"),t,5.4,.5); rise($("pl"),t,6.6,.6);
+  $("pie").style.background=`conic-gradient(var(--loss) 0 ${p*20}%, rgba(31,164,90,.55) ${p*20}% 100%)`;
+  fadeOut($("root"),t,D);
+}};
+</script></body></html>

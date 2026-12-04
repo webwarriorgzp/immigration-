@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="shared.css">
+<style>
+#k{left:120px;top:140px} #h{left:120px;top:200px;font-size:96px}
+.row{left:120px;width:1680px;height:150px} .yr{position:absolute;left:0;top:30px;font:900 64px Inter}
+.bar{position:absolute;left:260px;top:20px;height:110px;border-radius:10px;width:0}
+.val{position:absolute;top:36px;font:800 56px Inter;white-space:nowrap}
+#r1{top:470px} #r2{top:680px}
+#b1{background:var(--loss)} #b2{background:#a53a3a}
+</style></head><body><div class="grid"></div><div id="root" class="abs" style="inset:0">
+<div id="k" class="abs kicker">It has happened before</div>
+<div id="h" class="abs h">Same move. Same bill.</div>
+<div id="r1" class="abs row"><div class="yr">2019</div><div id="b1" class="bar"></div><div id="v1" class="val">Rs 7.6 bn · ≈ $54M</div></div>
+<div id="r2" class="abs row"><div class="yr">2025</div><div id="b2" class="bar"></div><div id="v2" class="val">Rs 4.1 bn in 68 days</div></div>
+<div class="src">2019: widely reported estimate (Feb–Jul 2019 closure) · 2025: Pakistan Ministry of Defence, Aug 2025</div>
+</div>
+<script type="module">
+import {rise,ramp,ease,fadeOut,fontsReady} from "./shared.js";
+const $=id=>document.getElementById(id), D=10.2, W=1000;
+window.film={duration:D,ready:fontsReady(),frame(t){
+  rise($("k"),t,.2); rise($("h"),t,.4);
+  rise($("r1"),t,1.8,.5); const p1=ease(ramp(t,4.9,6.4)); $("b1").style.width=p1*W+"px"; $("v1").style.left=(280+p1*W)+"px"; $("v1").style.opacity=ramp(t,5.6,6.2);
+  rise($("r2"),t,6.8,.5); const p2=ease(ramp(t,7.4,8.4)); $("b2").style.width=p2*W*4.1/7.6+"px"; $("v2").style.left=(280+p2*W*4.1/7.6)+"px"; $("v2").style.opacity=ramp(t,8.0,8.6);
+  fadeOut($("root"),t,D);
+}};
+</script></body></html>

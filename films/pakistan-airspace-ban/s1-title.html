@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="shared.css">
+<style>
+#plane{left:-300px;top:150px;font-size:120px}
+#k{left:120px;top:330px} #t{left:120px;top:390px;font-size:132px;width:1500px}
+#t span{color:var(--loss)} #bar{left:120px;top:840px;height:8px;width:0;background:var(--loss)}
+#wall{left:1720px;top:0;width:14px;height:1080px;background:repeating-linear-gradient(0deg,var(--loss) 0 40px,transparent 40px 70px);opacity:0}
+</style></head><body><div class="grid"></div><div id="root" class="abs" style="inset:0">
+<div id="wall" class="abs"></div><div id="plane" class="abs">✈️</div>
+<div id="k" class="abs kicker">Explainer · Airspace ban</div>
+<div id="t" class="abs h">Pakistan shut its skies to India.<br><span>Who pays the price?</span></div>
+<div id="bar" class="abs"></div></div>
+<script type="module">
+import {rise,ramp,ease,fadeOut,fontsReady} from "./shared.js";
+const $=id=>document.getElementById(id), D=5.6;
+window.film={duration:D,ready:fontsReady(),frame(t){
+  rise($("k"),t,.2); rise($("t"),t,.4,.8);
+  $("bar").style.width=ease(ramp(t,1.2,2.4))*560+"px";
+  $("wall").style.opacity=ease(ramp(t,1.6,2.2));
+  // plane flies right, stops at the wall and turns back
+  const go=ease(ramp(t,.6,2.0)); const back=ease(ramp(t,2.3,3.6));
+  $("plane").style.translate=`${go*1860-back*600}px ${-back*120}px`;
+  $("plane").style.rotate=`${back*-150}deg`;
+  fadeOut($("root"),t,D);
+}};
+</script></body></html>

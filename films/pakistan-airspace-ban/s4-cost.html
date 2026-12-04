@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="shared.css">
+<style>
+#k{left:120px;top:150px} #who{left:120px;top:210px;font-size:60px;width:1600px;color:var(--dim)}
+#big{left:120px;top:340px;font-size:250px;color:var(--loss);font-variant-numeric:tabular-nums}
+#usd{left:130px;top:640px;font-size:80px;white-space:nowrap} #usd b{color:var(--loss)}
+#days{left:130px;top:790px;font-size:48px;font-weight:600;color:var(--dim)} #days b{color:var(--ink)}
+</style></head><body><div class="grid"></div><div id="root" class="abs" style="inset:0">
+<div id="k" class="abs kicker">Pakistan's bill</div>
+<div id="who" class="abs h">Pakistan's Defence Ministry, to the National Assembly:</div>
+<div id="big" class="abs h">Rs <span id="v">0.0</span> bn</div>
+<div id="usd" class="abs h">≈ <b>US$14.5 million</b> in lost overflight fees</div>
+<div id="days" class="abs">in just <b>68 days</b> · 24 April – 30 June 2025</div>
+<div class="src">Source: Pakistan Ministry of Defence, written reply to the National Assembly, Aug 2025 (Pakistan Airports Authority revenue shortfall)</div>
+</div>
+<script type="module">
+import {rise,ramp,ease,fadeOut,fontsReady} from "./shared.js";
+const $=id=>document.getElementById(id), D=14;
+window.film={duration:D,ready:fontsReady(),frame(t){
+  rise($("k"),t,.2); rise($("who"),t,.6);
+  rise($("big"),t,4.4,.4); $("v").textContent=(4.1*ease(ramp(t,4.6,6.0))).toFixed(1);
+  $("big").style.scale=1+0.08*Math.max(0,1-Math.abs(t-6.1)/0.35);
+  rise($("usd"),t,9.6); rise($("days"),t,11.9);
+  fadeOut($("root"),t,D);
+}};
+</script></body></html>

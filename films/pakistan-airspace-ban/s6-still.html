@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="shared.css">
+<style>
+#k{left:120px;top:140px} #h{left:120px;top:200px;font-size:96px}
+#cal{left:120px;top:440px;width:1680px;display:grid;grid-template-columns:repeat(11,1fr);gap:14px}
+.m{height:150px;border-radius:14px;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.12);display:flex;flex-direction:column;justify-content:center;align-items:center;font:800 30px Inter}
+.m small{font:600 20px "JetBrains Mono";color:var(--dim);margin-top:6px}
+#c{left:120px;top:850px;font-size:84px} #c b{color:var(--loss)}
+</style></head><body><div class="grid"></div><div id="root" class="abs" style="inset:0">
+<div id="k" class="abs kicker">Still closed</div>
+<div id="h" class="abs h">Extended month after month</div>
+<div id="cal" class="abs"></div>
+<div id="c" class="abs h"><b>20 months</b> and counting · NOTAM to 24 Dec 2026</div>
+</div>
+<script type="module">
+import {rise,ramp,ease,fadeOut,fontsReady} from "./shared.js";
+const $=id=>document.getElementById(id), D=11.4;
+const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]; const cal=$("cal"), cells=[];
+for(let i=0;i<21;i++){const mi=(3+i)%12, y=i<9?2025:2026; const e=document.createElement("div");e.className="m";e.innerHTML=`${M[mi]}<small>${y}</small>`;cal.appendChild(e);cells.push(e);}
+window.film={duration:D,ready:fontsReady(),frame(t){
+  rise($("k"),t,.2); rise($("h"),t,2.2);
+  cells.forEach((e,i)=>{const a=1.0+i*0.27; const p=ease(ramp(t,a,a+.25));
+    e.style.opacity=.25+.75*ease(ramp(t,.4+i*.03,.9+i*.03));
+    e.style.background=`rgba(255,77,77,${.85*p})`; e.style.borderColor=p>.5?"var(--loss)":"rgba(255,255,255,.12)"; e.style.scale=1+.1*Math.sin(Math.PI*p);});
+  rise($("c"),t,8.4);
+  fadeOut($("root"),t,D);
+}};
+</script></body></html>

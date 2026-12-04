@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="shared.css">
+<style>
+#k{left:120px;top:140px} #h{left:120px;top:200px;font-size:110px}
+#ai{left:120px;top:400px;font-size:200px;color:var(--in)} #ai small{font-size:60px;color:var(--ink);font-weight:600}
+#lbl{left:130px;top:640px;font-size:44px;color:var(--dim);font-weight:600}
+#tags{left:130px;top:720px;display:flex;gap:24px} .tag{padding:16px 30px;border-radius:999px;border:3px solid var(--in);font:800 40px Inter}
+#end{inset:0;background:var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;opacity:0}
+#end .h{font-size:120px} #end .h b{color:var(--loss)}
+#srcs{margin-top:60px;font-size:24px;line-height:1.6;color:var(--dim);width:1500px}
+</style></head><body><div class="grid"></div><div id="root" class="abs" style="inset:0">
+<div id="k" class="abs kicker">The other side</div>
+<div id="h" class="abs h">India pays too</div>
+<div id="ai" class="abs h">$600M<small> / year</small></div>
+<div id="lbl" class="abs">Air India's own estimate of the ban's cost (Apr 2025)</div>
+<div id="tags" class="abs"><div class="tag" id="t1">Longer routes</div><div class="tag" id="t2">Extra fuel</div></div>
+<div id="end" class="abs"><div class="h">In this airspace war,<br><b>nobody wins.</b></div>
+<div id="srcs">Sources: Pakistan Ministry of Defence reply to the National Assembly (Aug 2025) · Air India letter to India's Civil Aviation Ministry, via Reuters (Apr 2025) · Pakistan Airports Authority NOTAMs (2025–26)</div></div>
+</div>
+<script type="module">
+import {rise,ramp,ease,fadeOut,fontsReady} from "./shared.js";
+const $=id=>document.getElementById(id), D=15;
+window.film={duration:D,ready:fontsReady(),frame(t){
+  rise($("k"),t,.2); rise($("h"),t,.4);
+  rise($("ai"),t,3.9,.5); rise($("lbl"),t,4.6); rise($("t1"),t,6.4,.4,20); rise($("t2"),t,7.3,.4,20);
+  $("end").style.opacity=ease(ramp(t,8.6,9.2)); rise($("srcs"),t,11.2,.6,20);
+  fadeOut($("root"),t,D,.6);
+}};
+</script></body></html>
