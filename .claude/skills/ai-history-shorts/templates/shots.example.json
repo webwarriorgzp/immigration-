@@ -1,0 +1,10 @@
+{
+  "size": [1080, 1920],
+  "fps": 30,
+  "shots": [
+    {"src": "shots/01.mp4", "dur": 3.3, "move": "push_in", "caption": "सितंबर 1967 · नाथू ला"},
+    {"src": "shots/02.png", "dur": 3.45, "move": "pan_left", "caption": "पाँच साल पहले की हार… अभी भी ताज़ा थी"},
+    {"src": "shots/03.mp4", "dur": 3.25, "move": "push_in", "caption": ""}
+  ],
+  "title": {"text": "नाथू ला · 1967", "sub": "भारत पीछे नहीं हटा", "from": 8.6}
+}
