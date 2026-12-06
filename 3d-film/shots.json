@@ -1,0 +1,192 @@
+{
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "style": "retro painted 2d animation still, 1990s animated film, clean ink lines, cel shading, painted gouache background, cinematic light, film grain",
+ "negative": "3d render, photo, photorealistic, text, letters, watermark, logo, deformed, extra fingers, blurry",
+ "shots": [
+  {
+   "src": "shots/01.png",
+   "dur": 2.67,
+   "move": "push_in",
+   "prompt": "rusty barbed wire fence in foreground, sharp metal spikes close-up, snowy himalayan ridge behind, blue dawn",
+   "caption": "11 सितंबर 1967",
+   "seed": 2100
+  },
+  {
+   "src": "shots/02.png",
+   "dur": 1.67,
+   "move": "push_in",
+   "prompt": "close-up eyes of Indian army soldier, olive green combat uniform, olive balaclava, snow on eyebrows, worried, night",
+   "caption": "चौदह हज़ार फ़ीट ऊपर",
+   "seed": 2101
+  },
+  {
+   "src": "shots/03.png",
+   "dur": 3.72,
+   "move": "hold",
+   "prompt": "night, rifle muzzle flash in darkness on snowy ridge, red sparks, smoke, silhouette of bunker",
+   "caption": "एक काँटेदार तार के लिए… गोलियाँ चल पड़ीं",
+   "seed": 2002
+  },
+  {
+   "src": "shots/04.png",
+   "dur": 2.44,
+   "move": "pan_left",
+   "prompt": "wide himalayan mountain pass at sunrise, colorful prayer flags, barbed wire fence, two small soldiers walking",
+   "caption": "जगह — नाथू ला",
+   "seed": 2003
+  },
+  {
+   "src": "shots/05.png",
+   "dur": 2.5,
+   "move": "push_in",
+   "prompt": "old military map on wooden table, mountain border, red pin, brass compass, warm oil lamp light, no text",
+   "caption": "सिक्किम और तिब्बत के बीच बर्फ़ीला दर्रा",
+   "seed": 2004
+  },
+  {
+   "src": "shots/06.png",
+   "dur": 4.67,
+   "move": "hold",
+   "prompt": "sepia brown monochrome old photo style, lone sad soldier in greatcoat standing in snow, head bowed, falling snow",
+   "caption": "1962 में भारत चीन से हार चुका था",
+   "seed": 2206
+  },
+  {
+   "src": "shots/07.png",
+   "dur": 2.23,
+   "move": "push_in",
+   "prompt": "low angle, Indian army general pointing at mountain ridge, thick moustache, olive green peaked cap with red band, olive greatcoat, windy sky",
+   "caption": "मेजर जनरल सगत सिंह ने पीछे हटने से इनकार किया",
+   "seed": 2006
+  },
+  {
+   "src": "shots/08.png",
+   "dur": 2.1,
+   "move": "push_in",
+   "prompt": "close-up portrait, stern Indian army general, thick black moustache, olive green peaked cap with red band, golden sunset light, mountains",
+   "caption": "और सीमा पर तार लगाने का हुक्म दिया",
+   "seed": 2007
+  },
+  {
+   "src": "shots/09.png",
+   "dur": 2.2,
+   "move": "pan_left",
+   "prompt": "Indian soldiers in olive greatcoats unrolling barbed wire coil along snowy ridge, prayer flags, overcast",
+   "caption": "जवानों ने तार बिछाना शुरू किया",
+   "seed": 2008
+  },
+  {
+   "src": "shots/10.png",
+   "dur": 2.25,
+   "move": "hold",
+   "prompt": "side view, two soldiers in winter greatcoats standing face to face, barbed wire fence between them, snowy mountain pass, tense",
+   "caption": "चीन ने विरोध किया, धक्का-मुक्की हुई",
+   "seed": 2210
+  },
+  {
+   "src": "shots/11.png",
+   "dur": 2.89,
+   "move": "push_in",
+   "prompt": "night battle on mountain ridge, tracer fire streaks, orange explosion glow, smoke, distant silhouettes",
+   "caption": "फिर अचानक चीनी मशीनगनें गरजीं",
+   "seed": 2010
+  },
+  {
+   "src": "shots/12.png",
+   "dur": 1.86,
+   "move": "push_in",
+   "prompt": "extreme close-up frightened soldier face lit by red fire light, smoke drifting, night",
+   "caption": "खुले में काम कर रहे भारतीय जवान…",
+   "seed": 2011
+  },
+  {
+   "src": "shots/13.png",
+   "dur": 1.97,
+   "move": "pan_left",
+   "prompt": "dark soldier silhouettes running through smoke at night, orange glow behind, falling snow",
+   "caption": "…गिरने लगे",
+   "seed": 2012
+  },
+  {
+   "src": "shots/14.png",
+   "dur": 3.12,
+   "move": "push_out",
+   "prompt": "Indian army general with binoculars on high rocky peak at night, glowing flare in sky, olive greatcoat",
+   "caption": "लेकिन ऊँची चोटियाँ भारत के पास थीं",
+   "seed": 2013
+  },
+  {
+   "src": "shots/15.png",
+   "dur": 3.79,
+   "move": "hold",
+   "prompt": "artillery gun firing at night, bright muzzle blast, soldiers covering ears, snowy mountains",
+   "caption": "जवाबी तोपों ने चीनी चौकियाँ हिला दीं",
+   "seed": 2014
+  },
+  {
+   "src": "shots/16.png",
+   "dur": 4.13,
+   "move": "push_in",
+   "prompt": "top view old paper military map on wooden table, mountains drawn on map, big red arrow painted on map, oil lamp",
+   "caption": "1 अक्टूबर: चो ला में चीन को पीछे हटना पड़ा",
+   "seed": 2216
+  },
+  {
+   "src": "shots/17.png",
+   "dur": 2.79,
+   "move": "push_in",
+   "prompt": "war memorial, rifle standing upright in snow with helmet on top, falling snow, dusk, solemn",
+   "caption": "भारत ने 88 जवान खोए",
+   "seed": 2016
+  },
+  {
+   "src": "shots/18.png",
+   "dur": 2.77,
+   "move": "hold",
+   "prompt": "two old leather ledgers on desk by candlelight, dark room, solemn mood, no text",
+   "caption": "चीन के नुकसान के आँकड़े आज भी विवादित",
+   "seed": 2017
+  },
+  {
+   "src": "shots/19.png",
+   "dur": 3.31,
+   "move": "push_in",
+   "prompt": "extreme close-up determined Indian soldier eyes, golden light, snowflakes, wool cap",
+   "caption": "पर 1962 का डर टूट चुका था",
+   "seed": 2018
+  },
+  {
+   "src": "shots/20.png",
+   "dur": 2.82,
+   "move": "pan_right",
+   "prompt": "sunny snowy mountain border gate with red roof, trade trucks, flags, blue sky",
+   "caption": "आज उसी नाथू ला पर…",
+   "seed": 2019
+  },
+  {
+   "src": "shots/21.png",
+   "dur": 3.09,
+   "move": "push_out",
+   "prompt": "close-up of two hands shaking, green military sleeves, snowy mountains behind, sunny, friendly",
+   "caption": "दोनों देशों के सैनिक हाथ मिलाते हैं",
+   "seed": 2221
+  },
+  {
+   "src": "shots/22.png",
+   "dur": 3.01,
+   "move": "push_in",
+   "prompt": "cute old green tortoise with wrinkled face wearing small black train conductor cap, smiling, storybook illustration, golden light",
+   "caption": "",
+   "seed": 2222
+  }
+ ],
+ "title": {
+  "text": "नाथू ला · 1967",
+  "sub": "भारत पीछे नहीं हटा",
+  "from": 59.3
+ }
+}

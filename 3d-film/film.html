@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Tiro;src:url(tiro.ttf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+#c{position:absolute;inset:0}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+#cap{position:absolute;left:0;right:0;top:1440px;text-align:center}
+#cap span{font:600 60px Tiro;color:#f7e6c8;background:rgba(20,15,18,.55);padding:14px 28px;border-radius:6px;line-height:1.5;display:inline-block;max-width:960px}
+#title{position:absolute;left:0;right:0;top:1560px;text-align:center;opacity:0}
+#title .t{font:700 116px Tiro;color:#f7e6c8;text-shadow:0 4px 30px #000}
+#title .s{font:600 50px Tiro;color:#f0a86a;text-shadow:0 2px 16px #000;margin-top:6px}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="flash"></div><div id="vig"></div>
+<div id="cap"><span></span></div><div id="title"><div class="t"></div><div class="s"></div></div>
+<script type="module" src="film.js"></script></body></html>
