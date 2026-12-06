@@ -50,7 +50,8 @@ For each recurring character write a fixed description line (age, face, hair, co
 ## 5. Generate
 
 - With a generation connector: run the shots in small batches after the user's yes, check each result for face/costume drift and broken hands, regenerate only the bad ones.
-- Without one: give the user the prompts as a copy-ready numbered list and the file names to save as (`shots/01.mp4` ...). Ask them to upload the folder when done.
+- **Free, in this session (no GPU, no laptop, no account):** `scripts/generate_local.py` runs an open painted-style model on the CPU (setup lines are at the top of the script; first run downloads ~2.5 GB, then ~50 s per image, so 20 shots take ~20 min in the background). Put `style`, `negative` and each shot's `prompt` and `seed` in shots.json, keep style + prompt under ~70 words (the model reads only 77 tokens, so put the important details first), run `python generate_local.py --shots shots.json`, check a contact sheet, and redo bad shots with `--only 3,7` and a new seed. It makes stills only; motion comes from the assembler's camera moves. Faces drift between shots, so prefer silhouettes, backs, eyes and wide shots for the recurring hero.
+- Without either: give the user the prompts as a copy-ready numbered list and the file names to save as (`shots/01.mp4` ...). Ask them to upload the folder when done.
 - Clip too short for its line: keep it; the assembler holds the last frame. A still can stand in for any clip; it gets the camera move from `move`.
 
 ## 6. Voice, assembly and delivery
