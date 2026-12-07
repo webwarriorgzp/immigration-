@@ -1,0 +1,41 @@
+<template>
+  <style>
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07090d; color: #e9eef5; font-family: Inter, sans-serif; }
+    #a-main { position: absolute; left: 150px; top: 170px; }
+    #a-kicker { font: 500 44px/1 "Space Grotesk"; color: #e9eef5; }
+    #a-kicker b { color: #8b96a8; font-weight: 500; }
+    #a-num { font: 700 400px/0.9 "Space Grotesk"; letter-spacing: -0.05em; color: #9be15d; margin-top: 40px; font-variant-numeric: tabular-nums; }
+    #a-label { font: 400 64px/1 Inter; color: #e9eef5; margin-top: 20px; }
+    #a-side { position: absolute; left: 1260px; top: 300px; width: 520px; }
+    #a-desc { font: 400 36px/1.4 Inter; color: #8b96a8; }
+    #a-lcp { margin-top: 60px; padding-top: 36px; border-top: 2px solid rgba(255,255,255,0.12); }
+    #a-lcp b { display: block; font: 700 120px/1 "Space Grotesk"; letter-spacing: -0.03em; color: #e9eef5; }
+    #a-lcp span { font: 400 36px/1.4 Inter; color: #8b96a8; }
+  </style>
+  <div id="root" data-composition-id="aurora" data-width="1920" data-height="1080">
+    <div id="a-main">
+      <div id="a-kicker">Aurora Skin <b>&middot; Skincare</b></div>
+      <div id="a-num">+0%</div>
+      <div id="a-label">conversion</div>
+    </div>
+    <div id="a-side">
+      <div id="a-desc">Custom OS 2.0 theme with a quiz-driven routine builder and subscriptions.</div>
+      <div id="a-lcp"><b>1.2s</b><span>Largest Contentful Paint</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const n = { v: 0 };
+    tl.fromTo("#a-num", { x: 260, opacity: 0, filter: "blur(18px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0);
+    tl.fromTo(n, { v: 0 }, { v: 38, duration: 1.4, ease: "expo.out", onUpdate: () => { document.querySelector("#a-num").textContent = "+" + Math.round(n.v) + "%"; } }, 0.1);
+    tl.fromTo("#a-kicker", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0.25);
+    tl.fromTo("#a-label", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0.45);
+    tl.fromTo("#a-desc", { color: "rgba(139,150,168,0)" }, { color: "rgba(139,150,168,1)", duration: 0.3, ease: "power2.out" }, 0.9);
+    tl.fromTo("#a-lcp", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 1.75);
+    // exit: blur swap on one stage
+    tl.to("#a-main, #a-side", { opacity: 0, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, 3.8);
+    window.__timelines["aurora"] = tl;
+  </script>
+</template>

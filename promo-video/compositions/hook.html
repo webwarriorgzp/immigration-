@@ -1,0 +1,65 @@
+<template>
+  <style>
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07090d; font-family: Inter, sans-serif; }
+    .h-line { position: absolute; left: 0; right: 0; top: 150px; text-align: center; font: 700 120px/1 "Space Grotesk"; letter-spacing: -0.03em; color: #e9eef5; }
+    .h-line span { display: inline-block; margin: 0 0.12em; }
+    #h-line2 .muted { color: #8b96a8; }
+    #h-win { position: absolute; left: 210px; top: 410px; width: 1500px; height: 470px; border-radius: 28px; background: #11161e; border: 2px solid rgba(255,255,255,0.08); }
+    #h-bar { position: absolute; left: 0; right: 0; top: 0; height: 96px; border-bottom: 2px solid rgba(255,255,255,0.08); }
+    .h-dot { position: absolute; top: 36px; width: 24px; height: 24px; border-radius: 50%; background: #2a3240; }
+    #h-url { position: absolute; left: 190px; right: 40px; top: 20px; height: 56px; border-radius: 14px; background: #07090d; color: #8b96a8; font: 400 32px/56px Inter; padding-left: 84px; }
+    #h-spin { position: absolute; left: 22px; top: 12px; width: 32px; height: 32px; border-radius: 50%; border: 5px solid #2a3240; border-top-color: #e9eef5; }
+    #h-skel1 { position: absolute; left: 70px; top: 150px; width: 560px; height: 220px; border-radius: 18px; background: #1a212c; }
+    #h-skel2 { position: absolute; left: 680px; top: 160px; width: 600px; height: 44px; border-radius: 10px; background: #1a212c; }
+    #h-skel3 { position: absolute; left: 680px; top: 230px; width: 420px; height: 44px; border-radius: 10px; background: #1a212c; }
+    #h-skel4 { position: absolute; left: 680px; top: 316px; width: 240px; height: 54px; border-radius: 999px; background: #1a212c; }
+    #h-track { position: absolute; left: 70px; right: 70px; bottom: 44px; height: 24px; border-radius: 999px; background: #1a212c; overflow: hidden; }
+    #h-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 999px; background: #e9eef5; transform-origin: 0 50%; }
+    #h-pct { position: absolute; right: 70px; bottom: 82px; font: 700 40px/1 "Space Grotesk"; color: #8b96a8; }
+    #h-flood { position: absolute; inset: 0; background: #9be15d; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <h1 id="h-line1" class="h-line"><span>Shoppers</span><span>don&rsquo;t</span><span>wait.</span></h1>
+    <h1 id="h-line2" class="h-line"><span>They</span><span class="muted">leave.</span></h1>
+    <div id="h-win">
+      <div id="h-bar">
+        <div class="h-dot" style="left:40px"></div><div class="h-dot" style="left:80px"></div><div class="h-dot" style="left:120px"></div>
+        <div id="h-url"><div id="h-spin"></div>yourstore.myshopify.com</div>
+      </div>
+      <div id="h-skel1"></div><div id="h-skel2"></div><div id="h-skel3"></div><div id="h-skel4"></div>
+      <div id="h-pct">0%</div>
+      <div id="h-track"><div id="h-fill"></div></div>
+    </div>
+    <div id="h-flood"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // frame 0: window present, first word already arriving
+    gsap.set("#h-line2 span", { opacity: 0, filter: "blur(6px)" });
+    tl.fromTo("#h-line1 span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, stagger: 0.09, ease: "power4.out" }, 0.05);
+    tl.fromTo("#h-win", { y: 30 }, { y: 0, duration: 0.8, ease: "expo.out" }, 0);
+    tl.fromTo("#h-spin", { rotation: 0 }, { rotation: 1440, duration: 4.5, ease: "none" }, 0);
+    // the bar crawls and stalls at 68%
+    const p = { v: 0 };
+    tl.fromTo("#h-fill", { scaleX: 0.02 }, { scaleX: 0.68, duration: 2.4, ease: "power2.out" }, 0.1);
+    tl.fromTo(p, { v: 2 }, { v: 68, duration: 2.4, ease: "power2.out", onUpdate: () => { document.querySelector("#h-pct").textContent = Math.round(p.v) + "%"; } }, 0.1);
+    // skeleton blocks pulse once (the page never arrives)
+    tl.fromTo("#h-skel1, #h-skel2, #h-skel3, #h-skel4", { opacity: 0.55 }, { opacity: 1, duration: 0.9, ease: "power1.inOut", yoyo: true, repeat: 2 }, 0.3);
+    // line swap
+    tl.to("#h-line1 span", { opacity: 0, filter: "blur(8px)", duration: 0.16, stagger: 0.04, ease: "power3.in" }, 2.55);
+    tl.to("#h-line2 span", { opacity: 1, filter: "blur(0px)", duration: 0.16, stagger: 0.12, ease: "power4.out" }, 2.75);
+    tl.to("#h-fill", { backgroundColor: "#8b96a8", duration: 0.3 }, 2.8);
+    // the fill turns lime and floods the frame
+    tl.to("#h-fill", { backgroundColor: "#9be15d", duration: 0.2 }, 3.55);
+    // flood rectangle starts as the fill's box: window left 210+70=280, inner box 212..1708 x 412..878; track 810..834; fill 68% of 1360 = 925
+    tl.fromTo("#h-flood",
+      { clipPath: "inset(810px 713px 246px 282px round 12px)" },
+      { clipPath: "inset(810px 713px 246px 282px round 12px)", duration: 0.01 }, 0);
+    tl.fromTo("#h-flood", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 3.7);
+    tl.to("#h-flood", { clipPath: "inset(0px 0px 0px 0px round 0px)", duration: 0.65, ease: "power2.inOut" }, 3.72);
+    tl.to("#h-line2, #h-win", { filter: "blur(12px)", duration: 0.35, ease: "power2.in" }, 3.8);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

@@ -1,0 +1,27 @@
+<template>
+  <style>
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #9be15d; color: #0b1205; font-family: Inter, sans-serif; }
+    #r-block { position: absolute; left: 180px; top: 270px; width: 1600px; }
+    #r-eyebrow { font: 700 34px/1 Inter; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 48px; opacity: 0.75; }
+    .r-line { font: 700 150px/1.02 "Space Grotesk"; letter-spacing: -0.035em; white-space: nowrap; }
+    .r-line span { display: inline-block; margin-right: 0.22em; color: #0b1205; position: relative; }
+    #r-under { position: absolute; left: 0; right: 0.1em; bottom: -10px; height: 16px; background: #0b1205; transform-origin: 0 50%; }
+  </style>
+  <div id="root" data-composition-id="reveal" data-width="1920" data-height="1080">
+    <div id="r-block">
+      <div id="r-eyebrow">Shopify &amp; Shopify Plus Experts</div>
+      <div class="r-line"><span>We</span><span>build</span><span>Shopify</span><span>stores</span></div>
+      <div class="r-line"><span>that</span><span>actually</span><span id="r-sell">sell.<i id="r-under"></i></span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#r-eyebrow", { opacity: 0, filter: "blur(8px)" }, { opacity: 0.75, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.1);
+    tl.fromTo(".r-line span", { color: "rgba(11,18,5,0.18)" }, { color: "rgba(11,18,5,1)", duration: 0.14, stagger: 0.085, ease: "power2.out" }, 0.25);
+    tl.fromTo("#r-under", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "expo.out" }, 1.05);
+    // whip out left
+    tl.to("#r-block", { x: -500, opacity: 0, filter: "blur(16px)", duration: 0.28, ease: "power3.in" }, 3.72);
+    window.__timelines["reveal"] = tl;
+  </script>
+</template>
