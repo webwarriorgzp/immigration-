@@ -1,0 +1,49 @@
+<template>
+  <style>
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #2dd4bf; font-family: Inter, sans-serif; }
+    #a-world { position: absolute; inset: 0; background: #9be15d; color: #0b1205; }
+    #a-kicker { position: absolute; left: 150px; top: 110px; font: 700 96px/1 "Space Grotesk"; letter-spacing: -0.03em; }
+    #a-tag { position: absolute; left: 1250px; top: 110px; padding: 30px 56px 30px 90px; background: #0b1205; color: #9be15d; border-radius: 20px 60px 60px 20px; font: 700 64px/1 "Space Grotesk"; }
+    #a-tag i { position: absolute; left: 32px; top: 50%; width: 26px; height: 26px; margin-top: -13px; border-radius: 50%; background: #9be15d; }
+    #a-links { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .a-p { position: absolute; top: 390px; width: 220px; height: 264px; }
+    .a-role { position: absolute; top: 700px; text-align: center; font: 700 52px/1.1 "Space Grotesk"; }
+    .a-role span { display: block; margin: 0 auto 18px; height: 8px; border-radius: 4px; background: #0b1205; }
+  </style>
+  <div id="root" data-composition-id="agency" data-width="1920" data-height="1080">
+    <div id="a-world">
+      <div id="a-kicker">Agency</div>
+      <div id="a-tag"><i></i>Higher cost</div>
+      <svg id="a-links" viewBox="0 0 1920 1080"><polyline id="a-poly" points="410,470 690,470 970,470 1250,470 1530,470" fill="none" stroke="#0b1205" stroke-width="10" stroke-dasharray="1120" stroke-dashoffset="1120"/></svg>
+      <svg class="a-p" id="a-p1" style="left:300px" viewBox="0 0 100 120"><circle cx="50" cy="34" r="22" fill="#0b1205"/><path d="M8 118 C8 80 26 66 50 66 C74 66 92 80 92 118 Z" fill="#0b1205"/></svg>
+      <svg class="a-p" id="a-p2" style="left:580px" viewBox="0 0 100 120"><circle cx="50" cy="34" r="22" fill="#0b1205"/><path d="M8 118 C8 80 26 66 50 66 C74 66 92 80 92 118 Z" fill="#0b1205"/></svg>
+      <svg class="a-p" id="a-p3" style="left:860px" viewBox="0 0 100 120"><circle cx="50" cy="34" r="22" fill="#0b1205"/><path d="M8 118 C8 80 26 66 50 66 C74 66 92 80 92 118 Z" fill="#0b1205"/></svg>
+      <svg class="a-p" id="a-p4" style="left:1140px" viewBox="0 0 100 120"><circle cx="50" cy="34" r="22" fill="#0b1205"/><path d="M8 118 C8 80 26 66 50 66 C74 66 92 80 92 118 Z" fill="#0b1205"/></svg>
+      <svg class="a-p" id="a-p5" style="left:1420px" viewBox="0 0 100 120"><circle cx="50" cy="34" r="22" fill="#0b1205"/><path d="M8 118 C8 80 26 66 50 66 C74 66 92 80 92 118 Z" fill="#0b1205"/></svg>
+      <div class="a-role" id="a-r1" style="left:300px; width:500px"><span></span>Design</div>
+      <div class="a-role" id="a-r2" style="left:860px; width:500px"><span></span>Development</div>
+      <div class="a-role" id="a-r3" style="left:1400px; width:260px"><span></span>Testing</div>
+    </div>
+  </div>
+  <script>
+    gsap.set("#a-tag, .a-role", { opacity: 0 });
+    gsap.set(".a-p", { opacity: 0, y: 40 });
+    const tl = gsap.timeline({ paused: true });
+    // lime rises from the bottom over the teal world
+    tl.fromTo("#a-world", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "power2.inOut" }, 0);
+    tl.fromTo("#a-kicker", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0.35);
+    // "costs more" 18.19 = 0.79
+    tl.fromTo("#a-tag", { opacity: 0, rotation: 20, scale: 0.6, transformOrigin: "0% 50%" }, { opacity: 1, rotation: 4, scale: 1, duration: 0.55, ease: "back.out(1.8)" }, 0.75);
+    // "whole team" 20.17 = 2.77
+    tl.to(".a-p", { opacity: 1, y: 0, duration: 0.5, stagger: 0.07, ease: "back.out(1.6)" }, 2.7);
+    // roles: 20.98 = 3.58, 21.65 = 4.25, 22.62 = 5.22
+    tl.fromTo("#a-r1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 3.55);
+    tl.fromTo("#a-r2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 4.22);
+    tl.fromTo("#a-r3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 5.18);
+    // "working together" 23.07 = 5.67
+    tl.to("#a-poly", { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 5.6);
+    tl.to("#a-tag, .a-p, .a-role, #a-links", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 6.55);
+    window.__timelines["agency"] = tl;
+  </script>
+</template>

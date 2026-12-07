@@ -1,0 +1,49 @@
+<template>
+  <style>
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #2dd4bf; color: #06231f; font-family: Inter, sans-serif; }
+    #l-kicker { position: absolute; left: 150px; top: 110px; font: 700 96px/1 "Space Grotesk"; letter-spacing: -0.03em; }
+    #l-me { position: absolute; left: 180px; top: 330px; width: 460px; height: 552px; }
+    #l-away { position: absolute; left: 470px; top: 330px; padding: 16px 30px; border-radius: 999px; background: #06231f; color: #e9eef5; font: 700 40px/1 Inter; }
+    #l-away i { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: #f5a524; margin-right: 14px; vertical-align: -2px; }
+    #l-skills { position: absolute; left: 860px; top: 300px; display: flex; gap: 24px; }
+    .l-chip { padding: 26px 40px; border-radius: 18px; font: 700 52px/1 "Space Grotesk"; }
+    #l-c1 { background: #06231f; color: #2dd4bf; }
+    #l-c2, #l-c3 { border: 4px dashed rgba(6,35,31,0.45); color: rgba(6,35,31,0.45); }
+    #l-clock { position: absolute; left: 860px; top: 470px; width: 180px; height: 180px; }
+    #l-clockl { position: absolute; left: 1080px; top: 530px; font: 400 52px/1.2 Inter; }
+    #l-track { position: absolute; left: 860px; top: 790px; width: 900px; height: 34px; border-radius: 999px; background: rgba(6,35,31,0.18); overflow: hidden; }
+    #l-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: #06231f; border-radius: 999px; transform-origin: 0 50%; }
+    #l-trackl { position: absolute; left: 860px; top: 720px; font: 700 48px/1 "Space Grotesk"; }
+    #l-trackl span { color: #b42318; }
+  </style>
+  <div id="root" data-composition-id="limits" data-width="1920" data-height="1080">
+    <div id="l-kicker">Freelancer</div>
+    <svg id="l-me" viewBox="0 0 100 120"><circle cx="50" cy="34" r="22" fill="#06231f"/><path d="M8 118 C8 80 26 66 50 66 C74 66 92 80 92 118 Z" fill="#06231f"/></svg>
+    <div id="l-away"><i></i>Away</div>
+    <div id="l-skills"><div id="l-c1" class="l-chip">Code</div><div id="l-c2" class="l-chip">Design</div><div id="l-c3" class="l-chip">Testing</div></div>
+    <svg id="l-clock" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#06231f" stroke-width="8"/><line id="l-hand" x1="50" y1="50" x2="50" y2="18" stroke="#06231f" stroke-width="7" stroke-linecap="round"/><line x1="50" y1="50" x2="70" y2="50" stroke="#06231f" stroke-width="7" stroke-linecap="round"/></svg>
+    <div id="l-clockl">One person&rsquo;s hours</div>
+    <div id="l-trackl">Your project: <span>on hold</span></div>
+    <div id="l-track"><div id="l-fill"></div></div>
+  </div>
+  <script>
+    gsap.set("#l-away, #l-skills, #l-clock, #l-clockl, #l-track, #l-trackl", { opacity: 0 });
+    const tl = gsap.timeline({ paused: true });
+    // "skill set" 12.42 abs = 2.32
+    tl.to("#l-skills", { opacity: 1, duration: 0.01 }, 2.2);
+    tl.fromTo("#l-c1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 2.2);
+    tl.fromTo("#l-c2, #l-c3", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.12, ease: "power2.out" }, 2.55);
+    // "schedule" 13.54 abs = 3.44
+    tl.to("#l-clock, #l-clockl", { opacity: 1, duration: 0.3, ease: "power2.out" }, 3.3);
+    tl.fromTo("#l-hand", { rotation: 0, svgOrigin: "50 50" }, { rotation: 720, svgOrigin: "50 50", duration: 4, ease: "none" }, 3.3);
+    // "busy or sick" 15.0 abs = 4.9
+    tl.to("#l-me", { opacity: 0.35, duration: 0.3, ease: "power2.out" }, 4.85);
+    tl.fromTo("#l-away", { opacity: 0, scale: 0.7, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 4.85);
+    // "project waits" 16.26 abs = 6.16: bar crawls and stalls
+    tl.to("#l-track, #l-trackl", { opacity: 1, duration: 0.25 }, 5.7);
+    tl.fromTo("#l-fill", { scaleX: 0.05 }, { scaleX: 0.42, duration: 0.8, ease: "power3.out" }, 5.75);
+    tl.to("#l-kicker, #l-me, #l-away, #l-skills, #l-clock, #l-clockl, #l-track, #l-trackl", { opacity: 0, duration: 0.2, ease: "power3.in" }, 7.05);
+    window.__timelines["limits"] = tl;
+  </script>
+</template>
