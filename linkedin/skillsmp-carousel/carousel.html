@@ -1,0 +1,92 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>@page{size:1080px 1350px;margin:0}*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;color:#151A33}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;page-break-after:always;padding:80px 80px 0;display:flex;flex-direction:column;
+background:linear-gradient(160deg,#EEF1FF 0%,#F7F2FF 50%,#FFF1EA 100%)}
+.body{flex:1;display:flex;flex-direction:column;padding-bottom:170px}
+.tag{align-self:flex-start;background:#fff;color:#5B5BD6;font-weight:800;font-size:22px;letter-spacing:.1em;text-transform:uppercase;padding:12px 24px;border-radius:999px;box-shadow:0 6px 20px rgba(60,60,140,.10)}
+.tag.warn{color:#E5487D}
+h1{font-family:'Inter Display';font-weight:800;font-size:88px;line-height:1.03;letter-spacing:-.03em;margin-top:30px}
+h2{font-family:'Inter Display';font-weight:800;font-size:74px;line-height:1.05;letter-spacing:-.03em;margin-top:26px}
+em{font-style:normal;background:linear-gradient(90deg,#5B5BD6,#E5487D,#FF7A3D);-webkit-background-clip:text;color:transparent}
+.sub{font-size:32px;color:#4C5275;margin-top:24px;line-height:1.4}.sub b{color:#151A33}
+code{font-family:'JetBrains Mono';font-weight:700;color:#5B5BD6}
+.sub code{font-size:30px}
+.shadow,.li,.c,.st,.inst,.b,.rf,.url,.code{box-shadow:0 10px 30px rgba(60,60,140,.12)}
+.list{margin-top:auto;display:flex;flex-direction:column;gap:14px}
+.li{background:#fff;border-radius:20px;padding:20px 26px;font-size:31px;font-weight:600;display:flex;gap:20px;align-items:center;box-shadow:0 8px 24px rgba(60,60,140,.10)}
+.li b,.st>b,.b>b{flex:none;width:48px;height:48px;border-radius:14px;background:#EEF0FF;color:#5B5BD6;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800}
+.cards{display:flex;flex-direction:column;gap:22px;margin-top:50px}
+.c{background:#fff;border-radius:26px;padding:32px 34px;display:flex;gap:26px;align-items:center}
+.c i{font-style:normal;font-family:'Noto Color Emoji';font-size:50px;width:90px;height:90px;border-radius:24px;background:#EEF0FF;display:flex;align-items:center;justify-content:center;flex:none}
+.c b,.st .t,.b .t{display:block;font-size:34px;font-weight:700;line-height:1.2}
+.c span,.st .e,.b .e{display:block;font-size:26px;color:#5F6585;margin-top:6px;line-height:1.35}
+.code{margin-top:40px;background:#151A33;border-radius:26px;overflow:hidden}
+.bar{display:flex;gap:10px;align-items:center;padding:20px 26px;background:#1F2647}
+.bar s{width:16px;height:16px;border-radius:50%;background:#FF5F57;display:block}.bar s:nth-child(2){background:#FEBC2E}.bar s:nth-child(3){background:#28C840}
+.bar span{margin-left:16px;font-family:'JetBrains Mono';color:#9AA2C8;font-size:22px}
+pre{font-family:'JetBrains Mono';font-size:29px;line-height:1.5;color:#E8EAF6;padding:30px 36px}
+.m{color:#6C74A8}.k{color:#FF9DBB;font-weight:700}.h{color:#9EA5FF;font-weight:700}
+.notes{display:flex;gap:16px;margin-top:28px}.notes div{flex:1;background:#fff;border-radius:20px;padding:20px 22px;font-size:24px;color:#5F6585;line-height:1.35}
+.notes b{display:block;font-family:'JetBrains Mono';font-size:26px;margin-bottom:6px}.p1{color:#5B5BD6}.p2{color:#E5487D}.p3{color:#FF7A3D}
+.steps,.bp{display:flex;flex-direction:column;gap:18px;margin-top:44px}
+.st,.b{background:#fff;border-radius:24px;padding:28px 30px;display:flex;gap:24px;align-items:center}
+.bp{gap:16px;margin-top:40px}.b{padding:24px 30px}.b>b{background:#FDEBF1;color:#E5487D}
+.inst{background:#fff;border-radius:26px;padding:30px 34px;margin-top:30px}
+.inst:first-of-type{margin-top:44px}
+.ih{font-size:26px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#E5487D;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-top:2px solid #F0EEF8;font-size:30px;font-weight:600}
+.row:first-of-type{border-top:0}
+.row code{font-size:30px;background:#EEF0FF;padding:8px 16px;border-radius:12px}
+.tip{margin-top:auto;background:#151A33;color:#fff;border-radius:26px;padding:30px 34px;font-size:30px;line-height:1.4;display:flex;gap:20px;align-items:center}
+.tip i,.rf i{font-style:normal;font-family:'Noto Color Emoji';font-size:40px}
+.q{color:#FFB38A;font-weight:700}
+.red{display:flex;flex-direction:column;gap:18px;margin-top:44px}
+.rf{background:#fff;border-radius:22px;padding:28px 30px;font-size:31px;font-weight:600;display:flex;gap:22px;align-items:center;border-left:8px solid #E5487D}
+.url{align-self:flex-start;margin-top:44px;background:#151A33;color:#fff;font-family:'JetBrains Mono';font-weight:700;font-size:40px;padding:24px 36px;border-radius:20px}
+.fol{margin-top:auto;display:flex;gap:28px;align-items:center}.fol b{display:block;font-size:44px}.fol span{font-size:28px;color:#5F6585;line-height:1.35}
+.foot{position:absolute;left:80px;right:80px;bottom:50px;display:flex;justify-content:space-between;align-items:center}
+.au{display:flex;gap:16px;align-items:center}.au b{display:block;font-size:26px}.au span{font-size:20px;color:#5F6585}
+.av{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#5B5BD6,#E5487D);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px}
+.av.big{width:120px;height:120px;font-size:44px}
+.r{display:flex;flex-direction:column;align-items:flex-end;gap:12px}.sw{font-size:24px;font-weight:700;color:#5B5BD6}
+.dots{display:flex;gap:8px}.dots i{width:12px;height:12px;border-radius:6px;background:#5B5BD6;opacity:.25;display:block}.dots i.on{width:36px;opacity:1}
+.slide:last-child .foot .au{visibility:hidden}
+</style></head><body><section class="slide"><div class="body"><span class="tag">SkillsMP · Skill files</span>
+<h1>Your AI forgets how you work.<br><em>A skill file fixes that.</em></h1>
+<p class="sub">How to find, read and install skill files for <b>Claude Code</b> and <b>Codex</b> from SkillsMP.</p>
+<div class="list"><div class="li"><b>1</b>What a skill file is</div><div class="li"><b>2</b>What's inside SKILL.md</div><div class="li"><b>3</b>Finding skills on SkillsMP</div><div class="li"><b>4</b>Installing in Claude & Codex</div><div class="li"><b>5</b>Best practices + safety</div></div></div><div class="foot"><div class="au"><div class="av">AK</div><div><b>Anuj Kumar</b><span>AI automation · BlazeThink</span></div></div><div class="r"><span class="sw">Swipe →</span><div class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div></div></section><section class="slide"><div class="body"><span class="tag">1 · The basics</span>
+<h2>What is a <em>skill file?</em></h2>
+<p class="sub">A folder with one file, <code>SKILL.md</code>, that teaches your AI one job, your way.</p>
+<div class="cards">
+<div class="c"><i>📁</i><div><b>One folder, one job</b><span>“Write SEO blog posts”, “review a PR”, “make invoices”</span></div></div>
+<div class="c"><i>🧠</i><div><b>Loads only when needed</b><span>The AI reads the description and uses it when the task matches</span></div></div>
+<div class="c"><i>🔁</i><div><b>Same result every time</b><span>No more re-typing the same long prompt each week</span></div></div>
+</div></div><div class="foot"><div class="au"><div class="av">AK</div><div><b>Anuj Kumar</b><span>AI automation · BlazeThink</span></div></div><div class="r"><span class="sw">Swipe →</span><div class="dots"><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div></div></section><section class="slide"><div class="body"><span class="tag">2 · Inside the file</span>
+<h2>Anatomy of <em>SKILL.md</em></h2>
+<div class="code"><div class="bar"><s></s><s></s><s></s><span>SKILL.md</span></div><pre><span class="m">---</span>
+<span class="k">name:</span> seo-blog-writer
+<span class="k">description:</span> Use when writing a blog
+  post for a client website.
+<span class="m">---</span>
+
+<span class="h"># Steps</span>
+1. Ask for the topic and keyword
+2. Write a hook in 2 lines
+3. Keep sentences under 15 words</pre></div>
+<div class="notes"><div><b class="p1">name</b> what it's called</div><div><b class="p2">description</b> when the AI should use it</div><div><b class="p3">body</b> the steps to follow</div></div></div><div class="foot"><div class="au"><div class="av">AK</div><div><b>Anuj Kumar</b><span>AI automation · BlazeThink</span></div></div><div class="r"><span class="sw">Swipe →</span><div class="dots"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div></div></section><section class="slide"><div class="body"><span class="tag">3 · Find it</span>
+<h2>Find skills on <em>SkillsMP</em></h2>
+<p class="sub">A free, community-run directory of skills collected from GitHub.</p>
+<div class="steps"><div class="st"><b>1</b><div><div class="t">Go to skillsmp.com</div></div></div><div class="st"><b>2</b><div><div class="t">Search or browse a category</div><div class="e">e.g. SEO, docs, testing, marketing</div></div></div><div class="st"><b>3</b><div><div class="t">Open a skill and read its SKILL.md</div><div class="e">Does the description match your job?</div></div></div><div class="st"><b>4</b><div><div class="t">Click through to its GitHub repo</div><div class="e">That's where you get the folder</div></div></div></div></div><div class="foot"><div class="au"><div class="av">AK</div><div><b>Anuj Kumar</b><span>AI automation · BlazeThink</span></div></div><div class="r"><span class="sw">Swipe →</span><div class="dots"><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div></div></section><section class="slide"><div class="body"><span class="tag">4 · Install it</span>
+<h2>Copy one folder. <em>Done.</em></h2>
+<div class="inst"><div class="ih">Claude Code</div><div class="row"><span>Just you</span><code>~/.claude/skills/</code></div><div class="row"><span>Your project</span><code>.claude/skills/</code></div></div>
+<div class="inst"><div class="ih">OpenAI Codex</div><div class="row"><span>Just you</span><code>~/.codex/skills/</code></div></div>
+<div class="tip"><i>💡</i><div><b>Even easier:</b> paste the GitHub link into Claude Code and say <span class="q">“Install this skill for me.”</span></div></div></div><div class="foot"><div class="au"><div class="av">AK</div><div><b>Anuj Kumar</b><span>AI automation · BlazeThink</span></div></div><div class="r"><span class="sw">Swipe →</span><div class="dots"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div></div></div></section><section class="slide"><div class="body"><span class="tag">5 · Best practices</span>
+<h2>Use skills <em>the smart way</em></h2>
+<div class="bp"><div class="b"><b>1</b><div><div class="t">Read before you install</div><div class="e">Open SKILL.md and every script</div></div></div><div class="b"><b>2</b><div><div class="t">Check the description</div><div class="e">A vague “when to use” means it won't trigger</div></div></div><div class="b"><b>3</b><div><div class="t">Project folder for teams</div><div class="e">Commit it so everyone gets the same skill</div></div></div><div class="b"><b>4</b><div><div class="t">Edit it to fit you</div><div class="e">Add your tone, your rules, your examples</div></div></div><div class="b"><b>5</b><div><div class="t">Keep it to a few</div><div class="e">5 skills you use beat 50 you don't</div></div></div></div></div><div class="foot"><div class="au"><div class="av">AK</div><div><b>Anuj Kumar</b><span>AI automation · BlazeThink</span></div></div><div class="r"><span class="sw">Swipe →</span><div class="dots"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></div></div></div></section><section class="slide"><div class="body"><span class="tag warn">Before you install</span>
+<h2>Skills run with <em>your AI's permissions.</em></h2>
+<p class="sub">Community-made means anyone can publish one. Skip it if you see:</p>
+<div class="red"><div class="rf"><i>🚩</i>Scripts you can't read or understand</div><div class="rf"><i>🚩</i>Commands that send data to unknown websites</div><div class="rf"><i>🚩</i>Requests for API keys or passwords</div><div class="rf"><i>🚩</i>No author, no stars, never updated</div></div></div><div class="foot"><div class="au"><div class="av">AK</div><div><b>Anuj Kumar</b><span>AI automation · BlazeThink</span></div></div><div class="r"><span class="sw">Swipe →</span><div class="dots"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i></div></div></div></section><section class="slide"><div class="body"><span class="tag">Start today</span>
+<h1>Install <em>one skill</em> this week.</h1>
+<p class="sub">Pick the task you re-explain to your AI most often. Find a skill for it. Read it. Install it.</p>
+<div class="url">skillsmp.com</div>
+<div class="fol"><div class="av big">AK</div><div><b>Follow Anuj Kumar</b><span>AI automation · Claude & Codex tips<br>Shopify & WordPress</span></div></div></div><div class="foot"><div class="au"><div class="av">AK</div><div><b>Anuj Kumar</b><span>AI automation · BlazeThink</span></div></div><div class="r"><span class="sw">♻ Repost</span><div class="dots"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></div></div></div></section></body></html>
